@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import noirHero from '../../../image-library/music-video-stills/noir-1.jpg';
+
+const projects = [
+  { badge: 'Solo-Künstler & Producer', badgeClass: 'badge--pink', title: 'Samy Braysel', desc: 'Meine eigenständige Artist- und Producer-Persona (u. a. Single „Always Smiling“). Platzhalter für ausführliche Bio, Links & Hörproben.' },
+  { badge: 'YouTube-Mammutprojekt', badgeClass: 'badge--blue', title: 'Die Erbse', desc: 'Das Mammut-Vorhaben auf YouTube: Alle 400 Ärzte-Songs covern und analysieren. Platzhalter für Video-Highlights & Kanal-Link.' },
+  { badge: 'Gitarrist', badgeClass: 'badge--pink', title: 'Leon Asen Band', desc: 'Live- und Studio-Gitarrist in der Leon Asen Band. Platzhalter für aktuelle Termine & Releases.' },
+  { badge: 'Bassist', badgeClass: 'badge--blue', title: 'Måne und andere Himmelskörper', desc: 'Am Bass bei Måne und andere Himmelskörper. Platzhalter für Band-Info & Musik.' },
+];
+---
+
+<BaseLayout title="Aktuelle Bands & Projekte | HITZEN audio">
+  <section class="section section--dark">
+    <div class="container">
+      <span class="badge badge--pink">Musikalische Projekte</span>
+      <h1 style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.75rem;">Aktuelle Bands &amp; Projekte</h1>
+      <p style="color:var(--text-muted-light);max-width:65ch;margin-top:1rem;margin-bottom:2rem;">
+        Neben meiner Arbeit als Inhaber von HITZEN audio bin ich in verschiedenen musikalischen Projekten als Artist, Producer, Gitarrist und Bassist aktiv.
+      </p>
+      <Image
+        src={noirHero}
+        alt="Musikvideo Still – Aktuelle Bands & Projekte"
+        width={1160}
+        height={480}
+        style="width:100%;height:340px;object-fit:cover;border-radius:16px;filter:grayscale(25%) contrast(1.05);"
+      />
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container grid grid--2">
+      {projects.map((p) => (
+        <article class="card">
+          <span class={`badge ${p.badgeClass}`}>{p.badge}</span>
+          <h3>{p.title}</h3>
+          <p style="color:var(--text-muted);">{p.desc}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

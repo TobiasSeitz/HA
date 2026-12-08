@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import heroImg from '../../../image-library/gitarren/Gretsch-Streamliner-G2420T-Blue-Body-4.jpg';
+---
+
+<BaseLayout title="Tonstudio | HITZEN audio">
+  <section class="section section--dark">
+    <div class="container">
+      <span class="badge badge--pink">Im Flow</span>
+      <h1 style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.75rem;">Vom Riff zum Release: Musikproduktion auf Industriestandard.</h1>
+      <p style="color:var(--text-muted-light);max-width:65ch;margin-top:1rem;margin-bottom:2rem;">
+        Als Musikproduzent bin ich ein „Bandmitglied auf Zeit“ – ich gebe Impulse und Feedback, koordiniere Aufnahmen und steuere Ideen bei. Du und ihr habt das Sagen.
+      </p>
+      <Image src={heroImg} alt="Tonstudio Instrumente" width={1160} height={360} style="width:100%;height:260px;object-fit:cover;border-radius:16px;" />
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container grid grid--2">
+      <div class="card">
+        <h3>Leistungen</h3>
+        <ul style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.75rem;color:var(--text-muted);">
+          <li><strong>Full Production:</strong> Gemeinsam am Arrangement & Sounddesign von der ersten Idee bis zum Master.</li>
+          <li><strong>Mixing & Mastering:</strong> Druckvoll, transparent und bereit für Spotify & Co.</li>
+          <li><strong>Real Instrument Replacement:</strong> Echte Schlagzeug-Energie oder Gitarrenwände statt steriler Plugins.</li>
+          <li><strong>Songwriting:</strong> Impulse und frische Ideen für neue Songs.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Preise 2026 (inkl. 19 % MwSt.)</h3>
+        <ul style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.75rem;color:var(--text-muted);">
+          <li><strong>Mixing:</strong> ab 150 € / Song</li>
+          <li><strong>Mastering:</strong> ab 80 € / Song</li>
+          <li><strong>Produktion:</strong> Tagessatz ab 360 €</li>
+          <li><strong>Recording:</strong> ab 30 € / Part und Song</li>
+        </ul>
+        <p style="margin-top:1rem;font-size:0.9rem;color:var(--text-muted);">
+          🤝 Budget knapp? Wir passen den Leistungsumfang gerne gemeinsam an.
+        </p>
+        <a href="/kontakt/" class="btn btn--primary" style="margin-top:1rem;">Projekt anfragen →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container">
+      <h2 style="margin-bottom:1.5rem;">Studio-Technik (Auszug)</h2>
+      <div style="display:flex;flex-direction:column;gap:0.75rem;">
+        <details class="card" style="padding:1.25rem;">
+          <summary style="font-family:'Space Grotesk',sans-serif;font-weight:700;cursor:pointer;">DAW & Plug-Ins</summary>
+          <p style="margin-top:0.75rem;color:var(--text-muted);font-size:0.92rem;">
+            Ableton Live 12, Pro Tools 2026, iZotope Music Production Suite, UAD (Distressor, SSL E, LA-2A, 1176, Galaxy Tape Echo), Celemony Melodyne, VocAlign 6, Native Instruments Guitar Rig 7.
+          </p>
+        </details>
+        <details class="card" style="padding:1.25rem;">
+          <summary style="font-family:'Space Grotesk',sans-serif;font-weight:700;cursor:pointer;">Mikrofone, Interfaces & Preamps</summary>
+          <p style="margin-top:0.75rem;color:var(--text-muted);font-size:0.92rem;">
+            Shure SM7b, SM4, 3× SM57, Sennheiser MD421 Kompakt, AKG Perception 220, Tascam US-2000 16×2, Focusrite Scarlett 4i4, dbx 286s.
+          </p>
+        </details>
+        <details class="card" style="padding:1.25rem;">
+          <summary style="font-family:'Space Grotesk',sans-serif;font-weight:700;cursor:pointer;">Gitarren, Amps & Sonstige Instrumente</summary>
+          <p style="margin-top:0.75rem;color:var(--text-muted);font-size:0.92rem;">
+            Fender Custom Shop ’62 Stratocaster, Gibson Les Paul Standard 50s, Gibson SG Classic (P90), Fender SuperSonic 22, Princeton Reverb, Marshall JCM900, W. Hoffmann Klavier, Tama Rockstar Drumkit.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

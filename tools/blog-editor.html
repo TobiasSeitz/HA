@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HITZEN audio – WYSIWYG zu Markdown Editor</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #f5f4f0; color: #111215; margin: 0; padding: 2rem; }
+    .wrap { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .panel { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    button { padding: 0.45rem 0.8rem; border: 1px solid #ccc; border-radius: 6px; background: #fff; cursor: pointer; font-weight: 600; }
+    button:hover { background: #ffc3cf; }
+    .btn-primary { background: #354dc9; color: #fff; border-color: #354dc9; }
+    .btn-primary:hover { background: #293ea8; }
+    #editor { min-height: 360px; border: 1px solid #ccc; border-radius: 8px; padding: 1rem; outline: none; overflow-y: auto; }
+    textarea { width: 100%; min-height: 360px; font-family: monospace; font-size: 0.9rem; padding: 1rem; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+    input { padding: 0.6rem; border: 1px solid #ccc; border-radius: 6px; width: 100%; box-sizing: border-box; }
+    @media (max-width: 800px) { .wrap { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1 style="max-width:1100px;margin:0 auto 1.5rem;">HITZEN audio – Blog WYSIWYG → Markdown</h1>
+  <div class="wrap">
+    <div class="panel">
+      <input id="post-title" type="text" placeholder="Titel des Beitrags (z. B. Fender Strat Setup)" />
+      <div class="toolbar">
+        <button type="button" onclick="cmd('formatBlock','H2')">H2</button>
+        <button type="button" onclick="cmd('formatBlock','H3')">H3</button>
+        <button type="button" onclick="cmd('bold')"><b>Fett</b></button>
+        <button type="button" onclick="cmd('italic')"><i>Kursiv</i></button>
+        <button type="button" onclick="cmd('insertUnorderedList')">Liste</button>
+        <button type="button" onclick="addLink()">Link</button>
+        <button type="button" onclick="addImage()">Bild</button>
+      </div>
+      <div id="editor" contenteditable="true"><p>Schreibe hier deinen Werkstatt- oder Studio-Bericht...</p></div>
+    </div>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>Markdown-Output</strong>
+        <button type="button" class="btn-primary" onclick="copyMd()">Markdown kopieren</button>
+      </div>
+      <textarea id="md-output" readonly></textarea>
+    </div>
+  </div>
+  <script>
+    const editor = document.getElementById('editor');
+    const titleInput = document.getElementById('post-title');
+    const output = document.getElementById('md-output');
+
+    function cmd(c, v = null) { document.execCommand(c, false, v); editor.focus(); convert(); }
+    function addLink() { const url = prompt('URL:'); if (url) cmd('createLink', url); }
+    function addImage() {
+      const src = prompt('Bildpfad (z. B. /images/strat.jpg):');
+      const alt = prompt('Alt-Text:') || 'Bild';
+      if (src) document.execCommand('insertHTML', false, `<img src="${src}" alt="${alt}" />`);
+      convert();
+    }
+
+    function htmlToMd(node) {
+      let md = '';
+      node.childNodes.forEach((n) => {
+        if (n.nodeType === 3) { md += n.textContent; return; }
+        if (n.nodeType !== 1) return;
+        const tag = n.tagName.toLowerCase();
+        const inner = htmlToMd(n);
+        if (tag === 'h2') md += `\n## ${inner}\n\n`;
+        else if (tag === 'h3') md += `\n### ${inner}\n\n`;
+        else if (tag === 'p') md += `${inner}\n\n`;
+        else if (tag === 'strong' || tag === 'b') md += `**${inner}**`;
+        else if (tag === 'em' || tag === 'i') md += `*${inner}*`;
+        else if (tag === 'a') md += `[${inner}](${n.getAttribute('href') || ''})`;
+        else if (tag === 'img') md += `![${n.getAttribute('alt') || ''}](${n.getAttribute('src') || ''})\n\n`;
+        else if (tag === 'li') md += `- ${inner}\n`;
+        else if (tag === 'ul') md += `\n${inner}\n`;
+        else md += inner;
+      });
+      return md;
+    }
+
+    function convert() {
+      const title = titleInput.value.trim() || 'Neuer Beitrag';
+      const date = new Date().toISOString().slice(0, 10);
+      const frontmatter = `---\ntitle: "${title}"\ndate: "${date}"\n---\n\n`;
+      output.value = frontmatter + htmlToMd(editor).trim();
+    }
+
+    function copyMd() {
+      output.select();
+      navigator.clipboard.writeText(output.value);
+      alert('Markdown in die Zwischenablage kopiert!');
+    }
+
+    editor.addEventListener('input', convert);
+    titleInput.addEventListener('input', convert);
+    convert();
+  </script>
+</body>
+</html>

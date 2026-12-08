@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import heroImg from '../../../image-library/gitarren/Gibson-LP-Standard-50s-2021-Body-OffCenter-1.jpg';
+---
+
+<BaseLayout title="Leistungen | HITZEN audio">
+  <section class="section section--dark">
+    <div class="container">
+      <span class="badge badge--pink">Überblick</span>
+      <h1 style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.75rem;">Leistungen bei HITZEN audio</h1>
+      <p style="color:var(--text-muted-light);max-width:60ch;margin-top:1rem;margin-bottom:2rem;">
+        Alles aus einer Hand in Kirchdorf am Inn – mit klaren Preisen, persönlicher Beratung und echter Leidenschaft.
+      </p>
+      <Image src={heroImg} alt="Gitarre in der Werkstatt" width={1160} height={360} style="width:100%;height:260px;object-fit:cover;border-radius:16px;" />
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container grid grid--2">
+      <article class="card">
+        <span class="badge badge--blue">Mixing · Mastering · Produktion</span>
+        <h3>Tonstudio</h3>
+        <p>Full Production, Mixing, Mastering, Real Instrument Replacement & Songwriting.</p>
+        <a href="/leistungen/tonstudio/" class="btn btn--primary">Zum Tonstudio →</a>
+      </article>
+      <article class="card">
+        <span class="badge badge--pink">Nach Vereinbarung</span>
+        <h3>Gitarrenwerkstatt</h3>
+        <p>Das Zen Setup: Saitenlage, Intonation, Bundarbeit, Elektronik-Service & Mods.</p>
+        <a href="/leistungen/gitarrenwerkstatt/" class="btn btn--primary">Zur Werkstatt →</a>
+      </article>
+      <article class="card">
+        <span class="badge badge--blue">Ab 15 € / 15 Min.</span>
+        <h3>Unterricht & Coaching</h3>
+        <p>Einzelunterricht, Workshops & Songwriting-Coaching ohne Vertragsbindung.</p>
+        <a href="/leistungen/unterricht/" class="btn btn--primary">Zum Unterricht →</a>
+      </article>
+      <article class="card">
+        <span class="badge badge--pink">Fender, Gibson, PRS & Co.</span>
+        <h3>An- und Verkauf</h3>
+        <p>Faire Ankaufspreise und handverlesene, generalüberholte Gebrauchtgitarren.</p>
+        <a href="/leistungen/an-und-verkauf/" class="btn btn--primary">Zum An- & Verkauf →</a>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

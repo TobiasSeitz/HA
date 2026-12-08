@@ -1,0 +1,120 @@
+---
+// DSGVO-konformer Cookie-Consent-Banner + Google Analytics 4 (Consent Mode v2)
+const GA_ID = 'G-6WWVJMX15S';
+---
+
+<div id="consent-banner" class="consent-banner" role="dialog" aria-label="Cookie-Einstellungen" hidden>
+  <div class="consent-banner__inner">
+    <div class="consent-banner__text">
+      <strong>Cookies in der Werkstatt? 🛠️</strong>
+      <p>
+        Wir nutzen erst dann Google Analytics (Statistik) oder laden externe YouTube-Videos, wenn du ausdrücklich zustimmst. Schriftarten werden 100 % lokal geladen.
+        <a href="/datenschutz/">Datenschutzerklärung</a>
+      </p>
+    </div>
+    <div class="consent-banner__actions">
+      <button type="button" id="consent-reject" class="btn btn--outline-light">Nur notwendige</button>
+      <button type="button" id="consent-accept" class="btn btn--pink">Alle akzeptieren</button>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ GA_ID }}>
+  const CONSENT_KEY = 'hitzen_consent_v1';
+  const banner = document.getElementById('consent-banner');
+  const acceptBtn = document.getElementById('consent-accept');
+  const rejectBtn = document.getElementById('consent-reject');
+
+  // Consent Mode v2 Default (alles blockiert vor Einwilligung)
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied',
+    'wait_for_update': 500
+  });
+
+  function loadGA4() {
+    if (document.getElementById('ga4-script')) return;
+    const s = document.createElement('script');
+    s.id = 'ga4-script';
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+    document.head.appendChild(s);
+
+    gtag('js', new Date());
+    gtag('consent', 'update', {
+      'analytics_storage': 'granted'
+    });
+    gtag('config', GA_ID, { 'anonymize_ip': true });
+  }
+
+  function applyConsent(choice) {
+    localStorage.setItem(CONSENT_KEY, choice);
+    if (banner) banner.hidden = true;
+    if (choice === 'all') {
+      loadGA4();
+      window.dispatchEvent(new CustomEvent('hitzen:consent-granted'));
+    }
+  }
+
+  const saved = localStorage.getItem(CONSENT_KEY);
+  if (saved === 'all') {
+    loadGA4();
+  } else if (!saved && banner) {
+    banner.hidden = false;
+  }
+
+  acceptBtn?.addEventListener('click', () => applyConsent('all'));
+  rejectBtn?.addEventListener('click', () => applyConsent('necessary'));
+
+  // Globaler Trigger für Footer-Link "Cookie-Einstellungen"
+  window.openConsentSettings = () => {
+    if (banner) banner.hidden = false;
+  };
+</script>
+
+<style>
+  .consent-banner {
+    position: fixed;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    right: 1.25rem;
+    z-index: 9999;
+    max-width: 780px;
+    margin: 0 auto;
+    background: #141519;
+    color: #f5f4f0;
+    border: 1px solid rgba(255, 195, 207, 0.35);
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+  .consent-banner__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+  .consent-banner__text {
+    flex: 1 1 320px;
+    font-size: 0.9rem;
+  }
+  .consent-banner__text p {
+    margin-top: 0.35rem;
+    color: #b4b7c2;
+    font-size: 0.85rem;
+  }
+  .consent-banner__text a {
+    color: var(--accent-pink);
+    text-decoration: underline;
+  }
+  .consent-banner__actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+</style>

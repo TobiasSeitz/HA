@@ -1,0 +1,255 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import YouTubeEmbed from '../components/YouTubeEmbed.astro';
+import { Image } from 'astro:assets';
+import heroImg from '../../image-library/tobi/Tobi at Crimson Guitars Guitar Museum.jpg';
+---
+
+<BaseLayout title="HITZEN audio – Musikproduktion & Gitarrenwerkstatt in Kirchdorf am Inn">
+  <!-- HERO -->
+  <section class="hero section--dark">
+    <div class="container hero__grid">
+      <div class="hero__inner">
+        <span class="badge badge--pink">Musikwerkstatt · Kirchdorf am Inn</span>
+        <h1 class="hero__title">
+          Sound, Service, Skills – <span class="text-pink">darum geht’s.</span>
+        </h1>
+        <p class="hero__lead">
+          HITZEN audio ist die Musikwerkstatt von <strong>Tobi Seitz</strong> in Kirchdorf am Inn.
+          Hier verschmelzen Tonstudio auf Industriestandard, präzise Gitarrenreparatur,
+          handverlesene Gebrauchtgitarren und 20 Jahre Coaching-Erfahrung.
+        </p>
+        <div class="hero__actions">
+          <a href="/leistungen/" class="btn btn--primary">Leistungen entdecken</a>
+          <a href="https://www.hitzen-audio.de/shop/" class="btn btn--outline-light" target="_blank" rel="noopener">
+            Gebrauchtgitarren im Shop ↗
+          </a>
+        </div>
+        <div class="hero__trust">
+          <div><strong>20+ Jahre</strong><span>Unterricht & Studio</span></div>
+          <div><strong>100 %</strong><span>Positives Feedback (eBay & Reverb)</span></div>
+          <div><strong>8.000+</strong><span>Festival-Bühnenerfahrung</span></div>
+        </div>
+      </div>
+      <div class="hero__media">
+        <Image src={heroImg} alt="Tobi Seitz in der Musikwerkstatt" width={540} height={640} class="hero__img" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 SÄULEN -->
+  <section class="section section--light">
+    <div class="container">
+      <div class="section-head">
+        <span class="badge badge--blue">Was wir machen</span>
+        <h2>Drei Disziplinen unter einem Dach</h2>
+      </div>
+      <div class="grid grid--3">
+        <article class="card">
+          <span class="badge badge--pink">Sound</span>
+          <h3>Tonstudio</h3>
+          <p>
+            Vom ersten Riff bis zum fertigen Master. Dein „Bandmitglied auf Zeit“ für Bands,
+            Solo-Acts und Sänger*innen – Mixing ab 150 €, Mastering ab 80 €.
+          </p>
+          <a href="/leistungen/tonstudio/" class="card-link">Mehr zum Tonstudio →</a>
+        </article>
+
+        <article class="card">
+          <span class="badge badge--blue">Service</span>
+          <h3>Gitarrenwerkstatt & Shop</h3>
+          <p>
+            Das Zen Setup für dein Instrument: Intonation, Bundarbeit, Elektronik-Rettung
+            und generalüberholte Gebrauchtgitarren („certified used“).
+          </p>
+          <a href="/leistungen/gitarrenwerkstatt/" class="card-link">Zur Werkstatt →</a>
+        </article>
+
+        <article class="card">
+          <span class="badge badge--pink">Skills</span>
+          <h3>Unterricht & Coaching</h3>
+          <p>
+            Gitarre lernen ohne starre Verträge – in echter Tonstudio-Umgebung oder online.
+            Flexible Einheiten (30/45/60 Min.) mit unendlicher Geduld.
+          </p>
+          <a href="/leistungen/unterricht/" class="card-link">Probestunde anfragen →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- AKTUELLES / VIDEOS (2-Klick DSGVO) -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-head">
+        <span class="badge badge--pink">Studio & Werkstatt</span>
+        <h2>Einblicke & aktuelle Releases</h2>
+      </div>
+      <div class="grid grid--2">
+        <YouTubeEmbed videoId="DlGeRgmpwcY" title="Samy Braysel – Always Smiling (Musikvideo)" />
+        <div class="card card--dark" style="display:flex;flex-direction:column;justify-content:center;gap:1rem;">
+          <span class="badge badge--dark">Neueste Produktionen 2026</span>
+          <h3>Von Punk-Rock bis Christmas-Hit</h3>
+          <p style="color:var(--text-muted-light);">
+            2026 sind unter anderem Produktionen für <strong>Maxi Lebaro</strong>, <strong>Nadinesings</strong>,
+            <strong>VENA</strong>, <strong>Ron Jambo</strong> und meine eigene Single <em>„Always Smiling“</em> erschienen.
+          </p>
+          <div>
+            <a href="/releases/" class="btn btn--pink">Alle Releases anhören →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid--2" style="margin-top:2rem;">
+        <div class="card card--dark" style="display:flex;flex-direction:column;justify-content:center;gap:1rem;">
+          <span class="badge badge--blue">Interview &amp; Podcast</span>
+          <h3>Einblicke in meine Arbeit &amp; Projekte</h3>
+          <p style="color:var(--text-muted-light);">
+            Im Podcast-Interview spreche ich ausführlich über meine Arbeitsweise im Tonstudio,
+            die Gitarrenwerkstatt und meine aktuellen musikalischen Projekte.
+          </p>
+          <div>
+            <a href="/videos/" class="btn btn--outline-light">Alle Videos ansehen →</a>
+          </div>
+        </div>
+        <YouTubeEmbed videoId="sbbdq-efdGM" title="Podcast-Interview: Tobi Seitz über HITZEN audio & Projekte" />
+      </div>
+
+      <div class="grid grid--2" style="margin-top:2rem;">
+        <YouTubeEmbed videoId="VqQJYlZrvnM" title="Blindtest: Squier Strat vs. Fender Custom Shop" />
+        <div class="card card--dark" style="display:flex;flex-direction:column;justify-content:center;gap:1rem;">
+          <span class="badge badge--pink">Werkstatt &amp; Testbericht</span>
+          <h3>Kannst du 6 Strats blind unterscheiden?</h3>
+          <p style="color:var(--text-muted-light);">
+            Von der günstigen Squier bis zur teuren Custom Shop Stratocaster:
+            Teste dein Gehör in diesem unterhaltsamen Blindtest direkt aus der Werkstatt.
+          </p>
+          <div>
+            <a href="/leistungen/gitarrenwerkstatt/" class="btn btn--pink">Zur Gitarrenwerkstatt →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section section--white">
+    <div class="container cta-box">
+      <div>
+        <h2>Lass uns über dein Projekt sprechen</h2>
+        <p>Egal ob Mix, Gitarren-Setup, Ankauf oder Probestunde – melde dich ganz unverbindlich.</p>
+      </div>
+      <a href="/kontakt/" class="btn btn--primary">Kontakt aufnehmen</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 6rem 0 5rem;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(53, 77, 201, 0.28), transparent 45%),
+      radial-gradient(circle at 15% 80%, rgba(255, 195, 207, 0.16), transparent 45%),
+      var(--bg-dark);
+  }
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .hero__img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-dark);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  @media (max-width: 900px) {
+    .hero__grid {
+      grid-template-columns: 1fr;
+    }
+    .hero__img {
+      height: 300px;
+    }
+  }
+  .hero__inner {
+    max-width: 820px;
+    margin: 0;
+  }
+  .hero__title {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    margin-top: 1.25rem;
+  }
+  .text-pink {
+    color: var(--accent-pink);
+  }
+  .hero__lead {
+    margin-top: 1.25rem;
+    font-size: 1.15rem;
+    color: var(--text-muted-light);
+    max-width: 65ch;
+  }
+  .hero__actions {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .hero__trust {
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-dark);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1.5rem;
+  }
+  .hero__trust strong {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    color: var(--accent-pink);
+  }
+  .hero__trust span {
+    font-size: 0.85rem;
+    color: var(--text-muted-light);
+  }
+  .section-head {
+    margin-bottom: 2.5rem;
+  }
+  .section-head h2 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    margin-top: 0.6rem;
+  }
+  .card h3 {
+    margin-top: 1rem;
+    margin-bottom: 0.6rem;
+    font-size: 1.35rem;
+  }
+  .card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+  }
+  .card-link {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    color: var(--accent-blue);
+  }
+  .cta-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: 2.5rem;
+    border-radius: var(--radius-lg);
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+  }
+  .cta-box p {
+    color: var(--text-muted);
+    margin-top: 0.4rem;
+  }
+</style>

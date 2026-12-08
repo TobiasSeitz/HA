@@ -1,0 +1,373 @@
+---
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/600.css';
+import '../styles/global.css';
+import ConsentBanner from '../components/ConsentBanner.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'HITZEN audio – Musikwerkstatt in Kirchdorf am Inn: Musikproduktion, Gitarrenwerkstatt, Unterricht & An- und Verkauf.'
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/images/stamp-dark.png" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="/" class="site-logo" aria-label="HITZEN audio Startseite">
+          <img src="/images/logo-light.png" alt="HITZEN audio Logo" height="36" />
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Menü öffnen"
+        >
+          ☰ Menü
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
+          <div class="nav-dropdown">
+            <a href="/leistungen/" class="nav-dropdown__trigger">Leistungen ▾</a>
+            <div class="nav-dropdown__menu">
+              <a href="/leistungen/">Alle Leistungen</a>
+              <a href="/leistungen/tonstudio/">Tonstudio</a>
+              <a href="/leistungen/gitarrenwerkstatt/">Gitarrenwerkstatt</a>
+              <a href="/leistungen/unterricht/">Unterricht & Coaching</a>
+              <a href="/leistungen/an-und-verkauf/">An- und Verkauf</a>
+            </div>
+          </div>
+          <div class="nav-dropdown">
+            <a href="/releases/" class="nav-dropdown__trigger">News ▾</a>
+            <div class="nav-dropdown__menu">
+              <a href="/releases/">Releases</a>
+              <a href="/videos/">Videos</a>
+              <a href="/werkstatttagebuch/">Werkstatttagebuch</a>
+            </div>
+          </div>
+          <div class="nav-dropdown">
+            <a href="/ueber-mich/" class="nav-dropdown__trigger">Über Mich ▾</a>
+            <div class="nav-dropdown__menu">
+              <a href="/ueber-mich/">Musik-Bio</a>
+              <a href="/ueber-mich/projekte/">Aktuelle Bands & Projekte</a>
+            </div>
+          </div>
+          <a href="/kontakt/">Kontakt</a>
+          <div class="nav-socials" aria-label="Social Media">
+            <a href="https://www.instagram.com/hitzen.audio/" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://www.youtube.com/@hitzen-audio" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="https://www.tiktok.com/@hitzen.audio" target="_blank" rel="noopener" title="TikTok" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 2.89 3.49 2.8 1.13-.02 2.22-.64 2.75-1.63.3-.53.44-1.14.44-1.75.02-4.52.01-9.04.01-13.56.01-.3-.02-.6-.02-.9z"/></svg>
+            </a>
+          </div>
+          <a href="https://www.hitzen-audio.de/shop/" class="nav-shop" target="_blank" rel="noopener">Shop ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer section--dark">
+      <div class="container site-footer__grid">
+        <div>
+          <img src="/images/logo-light.png" alt="HITZEN audio" height="32" />
+          <p class="site-footer__tagline">
+            Deine Musikwerkstatt in Kirchdorf am Inn. Sound, Service, Skills.
+          </p>
+          <form
+            class="newsletter-form"
+            action="https://www.hitzen-audio.de/"
+            method="post"
+            target="_blank"
+          >
+            <label for="newsletter-email" class="newsletter-label">Newsletter (Werkstatt & Releases)</label>
+            <div class="newsletter-row">
+              <input
+                id="newsletter-email"
+                type="email"
+                name="email"
+                required
+                placeholder="deine@email.de"
+              />
+              <input type="hidden" name="action" value="subscribe" />
+              <input type="hidden" name="source" value="widget" />
+              <input type="hidden" name="sub-type" value="widget" />
+              <button type="submit" class="btn btn--pink newsletter-btn">Eintragen</button>
+            </div>
+          </form>
+        </div>
+        <div>
+          <h4>Leistungen</h4>
+          <ul>
+            <li><a href="/leistungen/tonstudio/">Tonstudio</a></li>
+            <li><a href="/leistungen/gitarrenwerkstatt/">Gitarrenwerkstatt</a></li>
+            <li><a href="/leistungen/unterricht/">Unterricht & Coaching</a></li>
+            <li><a href="/leistungen/an-und-verkauf/">An- und Verkauf</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Mehr</h4>
+          <ul>
+            <li><a href="/ueber-mich/">Über Mich</a></li>
+            <li><a href="/releases/">Releases</a></li>
+            <li><a href="/kontakt/">Kontakt</a></li>
+            <li><a href="https://www.hitzen-audio.de/shop/" target="_blank" rel="noopener">Online Shop ↗</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Rechtliches</h4>
+          <ul>
+            <li><a href="/impressum/">Impressum</a></li>
+            <li><a href="/datenschutz/">Datenschutz</a></li>
+            <li><button type="button" class="footer-link-btn" onclick="window.openConsentSettings?.()">Cookie-Einstellungen</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container site-footer__bottom">
+        <p>© {new Date().getFullYear()} HITZEN audio – Dr. Tobias Seitz</p>
+      </div>
+    </footer>
+
+    <ConsentBanner />
+
+    <script>
+      const toggle = document.getElementById('nav-toggle');
+      const nav = document.getElementById('site-nav');
+      toggle?.addEventListener('click', () => {
+        const isOpen = nav?.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 16, 18, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-dark);
+    color: var(--text-light);
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 70px;
+    flex-wrap: wrap;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .site-logo img {
+    height: 34px;
+    width: auto;
+  }
+  .nav-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--border-dark);
+    color: var(--text-light);
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--radius-pill);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+  .site-nav a:hover {
+    color: var(--accent-pink);
+  }
+  .nav-dropdown {
+    position: relative;
+  }
+  .nav-dropdown__menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    background: #181a1f;
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem;
+    flex-direction: column;
+    gap: 0.2rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  }
+  .nav-dropdown:hover .nav-dropdown__menu,
+  .nav-dropdown:focus-within .nav-dropdown__menu {
+    display: flex;
+  }
+  .nav-dropdown__menu a {
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.88rem;
+  }
+  .nav-dropdown__menu a:hover {
+    background: rgba(255, 195, 207, 0.12);
+  }
+  .nav-shop {
+    background: var(--accent-pink);
+    color: var(--text-dark);
+    padding: 0.4rem 1rem;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+  }
+  .nav-shop:hover {
+    color: var(--text-dark) !important;
+    background: #ffb0c0;
+  }
+  .nav-socials {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .nav-socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--border-dark);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted-light);
+  }
+  .nav-socials a:hover {
+    border-color: var(--accent-pink);
+    color: var(--accent-pink);
+  }
+  @media (max-width: 768px) {
+    .nav-toggle {
+      display: inline-flex;
+    }
+    .site-nav {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1rem 0;
+      gap: 0.85rem;
+      border-top: 1px solid var(--border-dark);
+    }
+    .site-nav.is-open {
+      display: flex;
+    }
+    .nav-dropdown__menu {
+      position: static;
+      display: flex;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0.35rem 0 0 1rem;
+    }
+  }
+  .site-footer {
+    padding: 4rem 0 2rem;
+    border-top: 1px solid var(--border-dark);
+  }
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2.5rem;
+  }
+  .site-footer__tagline {
+    margin-top: 1rem;
+    color: var(--text-muted-light);
+    font-size: 0.9rem;
+  }
+  .newsletter-form {
+    margin-top: 1.5rem;
+  }
+  .newsletter-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent-pink);
+    margin-bottom: 0.5rem;
+  }
+  .newsletter-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .newsletter-row input[type="email"] {
+    flex: 1 1 160px;
+    padding: 0.55rem 0.85rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-dark);
+    background: #181a1f;
+    color: var(--text-light);
+    font-size: 0.85rem;
+  }
+  .newsletter-btn {
+    padding: 0.55rem 1.1rem;
+    font-size: 0.85rem;
+  }
+  .site-footer h4 {
+    font-size: 0.95rem;
+    margin-bottom: 0.85rem;
+    color: var(--accent-pink);
+  }
+  .site-footer ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    color: var(--text-muted-light);
+  }
+  .site-footer a:hover, .footer-link-btn:hover {
+    color: var(--text-light);
+  }
+  .footer-link-btn {
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+  }
+  .site-footer__bottom {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-dark);
+    font-size: 0.82rem;
+    color: var(--text-muted-light);
+  }
+</style>

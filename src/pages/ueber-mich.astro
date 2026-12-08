@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import tobiCrimson from '../../image-library/tobi/Tobi at Crimson Guitars Guitar Museum.jpg';
+import tobiLive from '../../image-library/live/Samy Braysel-Foto by Fiona Geisler-FFB.jpg';
+---
+
+<BaseLayout title="Musik-Bio | HITZEN audio">
+  <section class="section section--dark">
+    <div class="container">
+      <span class="badge badge--pink">Dr. der Medieninformatik · Musiker · Gitarrenbauer</span>
+      <h1 style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.75rem;">Hi, ich bin Tobi.</h1>
+      <p style="color:var(--text-muted-light);max-width:65ch;margin-top:1rem;">
+        Als promovierter Medieninformatiker liebe ich es, für abstrakte Probleme konkrete Lösungen zu finden. Als Musiker brauche ich den Lärm und die Leidenschaft. HITZEN audio ist der Ort, an dem beide Welten verschmelzen.
+      </p>
+      <div style="margin-top:1.75rem;">
+        <a href="/ueber-mich/projekte/" class="btn btn--pink">Aktuelle Bands &amp; Projekte ansehen →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" style="padding:2.5rem 0;">
+    <div class="container grid grid--2">
+      <Image src={tobiLive} alt="Tobi live auf der Bühne" width={640} height={420} style="width:100%;height:280px;object-fit:cover;border-radius:14px;" />
+      <Image src={tobiCrimson} alt="Tobi bei Crimson Guitars" width={640} height={420} style="width:100%;height:280px;object-fit:cover;border-radius:14px;" />
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container grid grid--2">
+      <div class="card">
+        <span class="badge badge--blue">Werdegang</span>
+        <h3>Meine Reise</h3>
+        <p style="color:var(--text-muted);">
+          Meine Reise begann mit Spielzeuggitarren und einem My First Sony Kassettenrekorder. Über die ersten Versuche in Cool Edit Pro, das erste Album mit meiner Band Zierkuerbis und ein Solo-Album als Abiturprojekt führte mich der Weg durch zahlreiche Produktionen (u. a. Ron Jambo, Stickerheft, Confusion of Chiffchaffs).
+        </p>
+        <p style="color:var(--text-muted);">
+          Ich kenne den Weg vom ersten Riff bis zum fertigen Master – und ich weiß, wie man ihn effizient und mit Augenzwinkern geht.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="badge badge--pink">Live-Erfahrung</span>
+        <h3>Hunderte Gigs, Null Ausreden</h3>
+        <p style="color:var(--text-muted);">
+          Ich habe in Pferdeställen, Radiostudios, Bierzelten, Pubs, Museen, auf Festivals, Bikerfesten, Taufen und kroatischen Hochzeiten gespielt – dort sogar, ohne ein einziges Lied der Setliste vorher zu kennen.
+        </p>
+        <p style="color:var(--text-muted);">
+          Diese ‚Instant-Play‘-Fähigkeit und das Verständnis für verschiedenste Genres (Pop, Rock, Punk, Big Band, Blues, Jazz) fließen direkt in meine Produktionen und meinen Unterricht ein.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="badge badge--blue">Highlights</span>
+        <h3>Stolze Momente</h3>
+        <ul style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.65rem;color:var(--text-muted);">
+          <li><strong>Main Stage Pfingst Open Air 2010</strong> (Zierkuerbis) – ca. 7.000 Besucher (u. a. mit Max Herre, Revolverheld, Fiddler’s Green)</li>
+          <li><strong>Laut.Stark Open Air 2012</strong> am Marienplatz München (Ron Jambo) – ca. 8.000 Besucher, Main Stage</li>
+          <li><strong>Kulturpreisträger MundArt Festival</strong> – Kultusministerium Bayern</li>
+          <li><strong>Airplay</strong> bei Antenne Bayern, Gong FM, TopFM, Radio Galaxy &amp; Radio Feierwerk</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge badge--pink">Unterricht &amp; Handwerk</span>
+        <h3>Lifelong Learner &amp; Teacher</h3>
+        <p style="color:var(--text-muted);">
+          Seit ich 18 bin, gebe ich mein Wissen an der Gitarre weiter – in Spitzenzeiten bis zu 25 Schüler pro Woche. Als Multiinstrumentalist (E-Gitarre Profi, Bass Semiprofi, Schlagzeug &amp; Klavier Fortgeschritten) weiß ich, wie man komplexe Hürden beim Lernen überwindet.
+        </p>
+        <p style="color:var(--text-muted);">
+          2020 habe ich mit dem Gitarrenbau begonnen und durfte bei <strong>Crimson Guitars in England</strong> von den Besten lernen. Jede Gitarre in meiner Werkstatt wird behandelt, als wäre es meine eigene.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
