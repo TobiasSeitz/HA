@@ -2,12 +2,16 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import noirHero from '../../../image-library/music-video-stills/noir-1.jpg';
+import samyImg from '../../../image-library/projects/samy-braysel-fotgraf-christoph-leeb-edited.webp';
+import erbseImg from '../../../image-library/projects/die-erbse-logo-bw-vector-lockup-black.png';
+import leonImg from '../../../image-library/projects/Leon-Asen-Foto by Christoph Leeb-Linz.jpg';
+import maneImg from '../../../image-library/tobi/Tobi with on guitars PitPit Custom Bass.jpg';
 
 const projects = [
-  { badge: 'Solo-Künstler & Producer', badgeClass: 'badge--pink', title: 'Samy Braysel', desc: 'Meine eigenständige Artist- und Producer-Persona (u. a. Single „Always Smiling“). Platzhalter für ausführliche Bio, Links & Hörproben.' },
-  { badge: 'YouTube-Mammutprojekt', badgeClass: 'badge--blue', title: 'Die Erbse', desc: 'Das Mammut-Vorhaben auf YouTube: Alle 400 Ärzte-Songs covern und analysieren. Platzhalter für Video-Highlights & Kanal-Link.' },
-  { badge: 'Gitarrist', badgeClass: 'badge--pink', title: 'Leon Asen Band', desc: 'Live- und Studio-Gitarrist in der Leon Asen Band. Platzhalter für aktuelle Termine & Releases.' },
-  { badge: 'Bassist', badgeClass: 'badge--blue', title: 'Måne und andere Himmelskörper', desc: 'Am Bass bei Måne und andere Himmelskörper. Platzhalter für Band-Info & Musik.' },
+  { badge: 'Solo-Künstler & Producer', badgeClass: 'badge--pink', title: 'Samy Braysel', desc: 'Meine eigenständige Artist- und Producer-Persona (u. a. Single „Always Smiling“). Platzhalter für ausführliche Bio, Links & Hörproben.', img: samyImg, fit: 'cover' },
+  { badge: 'YouTube-Mammutprojekt', badgeClass: 'badge--blue', title: 'Die Erbse', desc: 'Das Mammut-Vorhaben auf YouTube: Alle 400 Ärzte-Songs covern und analysieren. Platzhalter für Video-Highlights & Kanal-Link.', img: erbseImg, fit: 'contain' },
+  { badge: 'Gitarrist', badgeClass: 'badge--pink', title: 'Leon Asen Band', desc: 'Live- und Studio-Gitarrist in der Leon Asen Band. Platzhalter für aktuelle Termine & Releases.', img: leonImg, fit: 'cover' },
+  { badge: 'Bassist', badgeClass: 'badge--blue', title: 'Måne und andere Himmelskörper', desc: 'Am Bass bei Måne und andere Himmelskörper. Platzhalter für Band-Info & Musik.', img: maneImg, fit: 'cover' },
 ];
 ---
 
@@ -30,14 +34,63 @@ const projects = [
   </section>
 
   <section class="section section--light">
-    <div class="container grid grid--2">
+    <div class="container projects-grid">
       {projects.map((p) => (
-        <article class="card">
-          <span class={`badge ${p.badgeClass}`}>{p.badge}</span>
-          <h3>{p.title}</h3>
-          <p style="color:var(--text-muted);">{p.desc}</p>
+        <article class="card project-card">
+          <div class="project-card__media">
+            <Image
+              src={p.img}
+              alt={p.title}
+              width={420}
+              height={560}
+              style={`width:100%;height:100%;object-fit:${p.fit};object-position:top center;border-radius:10px;background:#f5f4f0;`}
+            />
+          </div>
+          <div class="project-card__body">
+            <span class={`badge ${p.badgeClass}`}>{p.badge}</span>
+            <h3>{p.title}</h3>
+            <p style="color:var(--text-muted);">{p.desc}</p>
+          </div>
         </article>
       ))}
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+    gap: 1.75rem;
+  }
+  .project-card {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  .project-card__media {
+    width: 190px;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+  .project-card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  @media (max-width: 600px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+    .project-card {
+      grid-template-columns: 1fr;
+    }
+    .project-card__media {
+      width: 100%;
+      max-width: 280px;
+    }
+  }
+</style>
