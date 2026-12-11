@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import YouTubeEmbed from '../components/YouTubeEmbed.astro';
 import { Image } from 'astro:assets';
-import heroImg from '../../image-library/gitarren/gibson-LP-Standard-50s-2021-Horizontal-Centershot.jpg';
+import heroImg from '../../image-library/studio/studio-mit-cam.jpg';
 
 interface Props { lang?: 'de' | 'en'; }
 const { lang = 'de' } = Astro.props;
@@ -21,7 +21,7 @@ const isEn = lang === 'en';
           ? 'Music videos, interviews & press, plus gear reviews and workshop videos – all videos load GDPR-compliant only after your click.'
           : 'Musikvideos, Interviews & Presse sowie Testberichte und Werkstattvideos – alle Videos laden DSGVO-konform erst nach deinem Klick.'}
       </p>
-      <Image src={heroImg} alt="Gibson Les Paul Standard" width={1160} height={360} style="width:100%;height:260px;object-fit:cover;border-radius:16px;" />
+      <Image src={heroImg} alt="Gibson Les Paul Standard" width={1160} height={550} class="hero-banner-img" style="object-position: top"/>
     </div>
   </section>
 

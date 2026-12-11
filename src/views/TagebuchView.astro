@@ -31,15 +31,18 @@ const posts = (await getCollection('werkstatttagebuch')).sort(
       {posts.map((post) => (
         <article class="card">
           {post.data.cover && (
-            <img
-              src={post.data.cover}
-              alt={post.data.title}
-              loading="lazy"
-              style="width:100%;height:240px;object-fit:cover;object-position:center 25%;border-radius:10px;"
-            />
+            <a href={`/werkstatttagebuch/${post.id}/`} style="display:block;width:100%;">
+              <img
+                src={post.data.cover}
+                alt={post.data.title}
+                loading="lazy"
+                class="card-cover-img"
+                style="object-position:center 35%;"
+              />
+            </a>
           )}
           <span class="badge badge--blue">{post.data.date}</span>
-          <h3>{post.data.title}</h3>
+          <h3><a href={`/werkstatttagebuch/${post.id}/`}>{post.data.title}</a></h3>
           {post.data.excerpt && <p style="color:var(--text-muted);">{post.data.excerpt}</p>}
           <a href={`/werkstatttagebuch/${post.id}/`} class="btn btn--primary">
             {isEn ? 'Read article (DE) →' : 'Bericht lesen →'}

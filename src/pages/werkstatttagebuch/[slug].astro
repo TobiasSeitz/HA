@@ -55,10 +55,12 @@ const { Content } = await render(post);
   }
   .blog-prose :global(img) {
     width: 100%;
-    max-height: 560px;
+    max-width: 560px;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
     border-radius: 14px;
-    margin: 1.75rem 0;
+    margin: 1.75rem auto;
+    display: block;
     box-shadow: 0 12px 30px rgba(15, 16, 18, 0.12);
   }
   .blog-prose :global(ul) {
