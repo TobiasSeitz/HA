@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import tobiCrimson from '../../image-library/tobi/Tobi at Crimson Guitars Guitar Museum.jpg';
+import tobiLive from '../../image-library/live/Samy Braysel-Foto by Fiona Geisler-FFB.jpg';
+
+interface Props { lang?: 'de' | 'en'; }
+const { lang = 'de' } = Astro.props;
+const prefix = lang === 'en' ? '/en' : '';
+const isEn = lang === 'en';
+---
+
+<BaseLayout title={isEn ? 'Music Bio | HITZEN audio' : 'Musik-Bio | HITZEN audio'}>
+  <section class="section section--dark">
+    <div class="container">
+      <span class="badge badge--pink">{isEn ? 'PhD in Media Informatics · Musician · Luthier' : 'Dr. der Medieninformatik · Musiker · Gitarrenbauer'}</span>
+      <h1 style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.75rem;">{isEn ? 'Hi, I’m Tobi.' : 'Hi, ich bin Tobi.'}</h1>
+      <p style="color:var(--text-muted-light);max-width:65ch;margin-top:1rem;">
+        {isEn
+          ? 'With a PhD in Media Informatics, I love finding concrete solutions to abstract problems. As a musician, I need the noise and the passion. HITZEN audio is where both worlds collide.'
+          : 'Als promovierter Medieninformatiker liebe ich es, für abstrakte Probleme konkrete Lösungen zu finden. Als Musiker brauche ich den Lärm und die Leidenschaft. HITZEN audio ist der Ort, an dem beide Welten verschmelzen.'}
+      </p>
+      <div style="margin-top:1.75rem;">
+        <a href={`${prefix}/ueber-mich/projekte/`} class="btn btn--pink">
+          {isEn ? 'View Current Bands & Projects →' : 'Aktuelle Bands & Projekte ansehen →'}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" style="padding:2.5rem 0;">
+    <div class="container grid grid--2">
+      <Image src={tobiLive} alt="Tobi live" width={640} height={420} style="width:100%;height:280px;object-fit:cover;object-position:center 0%;border-radius:14px;" />
+      <Image src={tobiCrimson} alt="Tobi at Crimson Guitars" width={640} height={420} style="width:100%;height:280px;object-fit:cover;object-position:center 25%;border-radius:14px;" />
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container grid grid--2">
+      <div class="card">
+        <span class="badge badge--blue">{isEn ? 'Background' : 'Werdegang'}</span>
+        <h3>{isEn ? 'My Journey' : 'Meine Reise'}</h3>
+        <p style="color:var(--text-muted);">
+          {isEn
+            ? 'My journey started with toy guitars and a My First Sony cassette recorder. From early experiments in Cool Edit Pro, my first band album with Zierkuerbis, and a solo album as a high school project, the path led through countless productions (including Ron Jambo, Stickerheft, Confusion of Chiffchaffs).'
+            : 'Meine Reise begann mit Spielzeuggitarren und einem My First Sony Kassettenrekorder. Über die ersten Versuche in Cool Edit Pro, das erste Album mit meiner Band Zierkuerbis und ein Solo-Album als Abiturprojekt führte mich der Weg durch zahlreiche Produktionen (u. a. Ron Jambo, Stickerheft, Confusion of Chiffchaffs).'}
+        </p>
+        <p style="color:var(--text-muted);">
+          {isEn
+            ? 'I know the road from the first riff to the final master – and how to walk it efficiently and with a wink.'
+            : 'Ich kenne den Weg vom ersten Riff bis zum fertigen Master – und ich weiß, wie man ihn effizient und mit Augenzwinkern geht.'}
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="badge badge--pink">{isEn ? 'Live Experience' : 'Live-Erfahrung'}</span>
+        <h3>{isEn ? 'Hundreds of Gigs, Zero Excuses' : 'Hunderte Gigs, Null Ausreden'}</h3>
+        <p style="color:var(--text-muted);">
+          {isEn
+            ? 'I’ve played in horse stables, radio studios, beer tents, pubs, museums, festivals, biker rallies, baptisms, and Croatian weddings – even without knowing a single song on the setlist beforehand.'
+            : 'Ich habe in Pferdeställen, Radiostudios, Bierzelten, Pubs, Museen, auf Festivals, Bikerfesten, Taufen und kroatischen Hochzeiten gespielt – dort sogar, ohne ein einziges Lied der Setliste vorher zu kennen.'}
+        </p>
+        <p style="color:var(--text-muted);">
+          {isEn
+            ? 'This “instant-play” ability and deep understanding across genres (Pop, Rock, Punk, Big Band, Blues, Jazz) flow directly into my productions and teaching.'
+            : 'Diese ‚Instant-Play‘-Fähigkeit und das Verständnis für verschiedenste Genres (Pop, Rock, Punk, Big Band, Blues, Jazz) fließen direkt in meine Produktionen und meinen Unterricht ein.'}
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="badge badge--blue">{isEn ? 'Highlights' : 'Highlights'}</span>
+        <h3>{isEn ? 'Proud Moments' : 'Stolze Momente'}</h3>
+        <ul style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.65rem;color:var(--text-muted);">
+          <li><strong>Main Stage Pfingst Open Air 2010</strong> (Zierkuerbis) – ca. 7.000 {isEn ? 'visitors' : 'Besucher'}</li>
+          <li><strong>Laut.Stark Open Air 2012</strong> Marienplatz {isEn ? 'Munich' : 'München'} (Ron Jambo) – ca. 8.000 {isEn ? 'visitors' : 'Besucher'}</li>
+          <li><strong>{isEn ? 'Culture Award Winner MundArt Festival' : 'Kulturpreisträger MundArt Festival'}</strong> – {isEn ? 'Bavarian Ministry of Culture' : 'Kultusministerium Bayern'}</li>
+          <li><strong>Airplay</strong> – Antenne Bayern, Gong FM, TopFM, Radio Galaxy &amp; Feierwerk</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge badge--pink">{isEn ? 'Teaching & Craft' : 'Unterricht & Handwerk'}</span>
+        <h3>Lifelong Learner &amp; Teacher</h3>
+        <p style="color:var(--text-muted);">
+          {isEn
+            ? 'I’ve been teaching guitar since I was 18 – up to 25 students a week at peak times. As a multi-instrumentalist (Electric Guitar Pro, Bass Semi-Pro, Drums & Piano Advanced), I know how to overcome complex learning hurdles.'
+            : 'Seit ich 18 bin, gebe ich mein Wissen an der Gitarre weiter – in Spitzenzeiten bis zu 25 Schüler pro Woche. Als Multiinstrumentalist (E-Gitarre Profi, Bass Semiprofi, Schlagzeug & Klavier Fortgeschritten) weiß ich, wie man komplexe Hürden beim Lernen überwindet.'}
+        </p>
+        <p style="color:var(--text-muted);">
+          {isEn
+            ? 'In 2020 I started building guitars from scratch and learned from the best at Crimson Guitars in England. Every guitar in my workshop is treated like one of my own.'
+            : '2020 habe ich mit dem Gitarrenbau angefangen und durfte bei Crimson Guitars in England von den Besten lernen. Jede Gitarre in meiner Werkstatt wird behandelt, als wäre es meine eigene.'}
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

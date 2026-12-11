@@ -1,0 +1,231 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import YouTubeEmbed from '../components/YouTubeEmbed.astro';
+import { Image } from 'astro:assets';
+import heroImg from '../../image-library/tobi/Tobi at Crimson Guitars Guitar Museum.jpg';
+
+interface Props {
+  lang?: 'de' | 'en';
+}
+
+const { lang = 'de' } = Astro.props;
+const prefix = lang === 'en' ? '/en' : '';
+
+const copy = {
+  de: {
+    pageTitle: 'HITZEN audio – Musikproduktion & Gitarrenwerkstatt in Kirchdorf am Inn',
+    badge: 'Musikwerkstatt · Kirchdorf am Inn',
+    heroTitle1: 'Sound, Service, Skills – ',
+    heroTitle2: 'darum geht’s.',
+    heroLead: 'HITZEN audio ist die Musikwerkstatt von Tobi Seitz in Kirchdorf am Inn. Hier verschmelzen Tonstudio auf Industriestandard, präzise Gitarrenreparatur, handverlesene Gebrauchtgitarren und 20 Jahre Coaching-Erfahrung.',
+    ctaPrimary: 'Leistungen entdecken',
+    ctaShop: 'Gebrauchtgitarren im Shop ↗',
+    t1Val: '20+ Jahre', t1Label: 'Unterricht & Studio',
+    t2Val: '100 %', t2Label: 'Positives Feedback (eBay & Reverb)',
+    t3Val: '8.000+', t3Label: 'Festival-Bühnenerfahrung',
+    secBadge: 'Was wir machen',
+    secTitle: 'Drei Disziplinen unter einem Dach',
+    c1Badge: 'Sound', c1Title: 'Tonstudio',
+    c1Desc: 'Vom ersten Riff bis zum fertigen Master. Dein „Bandmitglied auf Zeit“ für Bands, Solo-Acts und Sänger*innen – Mixing ab 150 €, Mastering ab 80 €.',
+    c1Link: 'Mehr zum Tonstudio →',
+    c2Badge: 'Service', c2Title: 'Gitarrenwerkstatt & Shop',
+    c2Desc: 'Das Zen Setup für dein Instrument: Intonation, Bundarbeit, Elektronik-Rettung und generalüberholte Gebrauchtgitarren („certified used“).',
+    c2Link: 'Zur Werkstatt →',
+    c3Badge: 'Skills', c3Title: 'Unterricht & Coaching',
+    c3Desc: 'Gitarre lernen ohne starre Verträge – in echter Tonstudio-Umgebung oder online. Flexible Einheiten (30/45/60 Min.) mit unendlicher Geduld.',
+    c3Link: 'Probestunde anfragen →',
+    vidBadge: 'Studio & Werkstatt',
+    vidTitle: 'Einblicke & aktuelle Releases',
+    v1Badge: 'Neueste Produktionen 2026',
+    v1Title: 'Von Punk-Rock bis Christmas-Hit',
+    v1Desc: '2026 sind unter anderem Produktionen für Maxi Lebaro, Nadinesings, VENA, Ron Jambo und meine eigene Single „Always Smiling“ erschienen.',
+    v1Btn: 'Alle Releases anhören →',
+    v2Badge: 'Interview & Podcast',
+    v2Title: 'Einblicke in meine Arbeit & Projekte',
+    v2Desc: 'Im Podcast-Interview spreche ich ausführlich über meine Arbeitsweise im Tonstudio, die Gitarrenwerkstatt und meine aktuellen musikalischen Projekte.',
+    v2Btn: 'Alle Videos ansehen →',
+    v3Badge: 'Werkstatt & Testbericht',
+    v3Title: 'Kannst du 6 Strats blind unterscheiden?',
+    v3Desc: 'Von der günstigen Squier bis zur teuren Custom Shop Stratocaster: Teste dein Gehör in diesem unterhaltsamen Blindtest direkt aus der Werkstatt.',
+    v3Btn: 'Zur Gitarrenwerkstatt →',
+    ctaTitle: 'Lass uns über dein Projekt sprechen',
+    ctaDesc: 'Egal ob Mix, Gitarren-Setup, Ankauf oder Probestunde – melde dich ganz unverbindlich.',
+    ctaBtn: 'Kontakt aufnehmen',
+  },
+  en: {
+    pageTitle: 'HITZEN audio – Music Production & Guitar Workshop in Kirchdorf am Inn',
+    badge: 'Music Workshop · Kirchdorf am Inn',
+    heroTitle1: 'Sound, Service, Skills – ',
+    heroTitle2: 'that’s what it’s all about.',
+    heroLead: 'HITZEN audio is the music workshop of Tobi Seitz in Kirchdorf am Inn, Germany. Industry-standard recording studio, precision guitar repair, hand-picked used guitars, and 20+ years of coaching experience.',
+    ctaPrimary: 'Explore Services',
+    ctaShop: 'Used Guitars Shop ↗',
+    t1Val: '20+ Years', t1Label: 'Teaching & Studio',
+    t2Val: '100%', t2Label: 'Positive Feedback (eBay & Reverb)',
+    t3Val: '8,000+', t3Label: 'Festival Stage Experience',
+    secBadge: 'What we do',
+    secTitle: 'Three Disciplines Under One Roof',
+    c1Badge: 'Sound', c1Title: 'Recording Studio',
+    c1Desc: 'From first riff to final master. Your “temporary band member” for bands, solo acts, and singers – mixing from €150, mastering from €80.',
+    c1Link: 'More about the studio →',
+    c2Badge: 'Service', c2Title: 'Guitar Workshop & Shop',
+    c2Desc: 'The Zen Setup for your instrument: intonation, fretwork, electronics rescue, and thoroughly overhauled used guitars (“certified used”).',
+    c2Link: 'To the workshop →',
+    c3Badge: 'Skills', c3Title: 'Lessons & Coaching',
+    c3Desc: 'Learn guitar without rigid contracts – in a real recording studio environment or online. Flexible sessions (30/45/60 min) with endless patience.',
+    c3Link: 'Request a free trial →',
+    vidBadge: 'Studio & Workshop',
+    vidTitle: 'Insights & Latest Releases',
+    v1Badge: 'Latest Productions 2026',
+    v1Title: 'From Punk Rock to Christmas Hit',
+    v1Desc: '2026 saw productions for Maxi Lebaro, Nadinesings, VENA, Ron Jambo, and my own single “Always Smiling”.',
+    v1Btn: 'Listen to all releases →',
+    v2Badge: 'Interview & Podcast',
+    v2Title: 'Behind the Scenes: My Work & Projects',
+    v2Desc: 'In this podcast interview, I talk in detail about my studio workflow, the guitar workshop, and my current musical projects.',
+    v2Btn: 'Watch all videos →',
+    v3Badge: 'Workshop & Gear Test',
+    v3Title: 'Can You Tell 6 Strats Apart Blind?',
+    v3Desc: 'From an affordable Squier to a high-end Custom Shop Stratocaster: put your ears to the test in this entertaining workshop blind test.',
+    v3Btn: 'To the Guitar Workshop →',
+    ctaTitle: 'Let’s talk about your project',
+    ctaDesc: 'Whether mixing, guitar setup, trade-in, or trial lesson – feel free to get in touch.',
+    ctaBtn: 'Get in touch',
+  },
+};
+
+const c = copy[lang] ?? copy.de;
+---
+
+<BaseLayout title={c.pageTitle}>
+  <section class="hero section--dark">
+    <div class="container hero__grid">
+      <div class="hero__inner">
+        <span class="badge badge--pink">{c.badge}</span>
+        <h1 class="hero__title">
+          {c.heroTitle1}<span class="text-pink">{c.heroTitle2}</span>
+        </h1>
+        <p class="hero__lead">{c.heroLead}</p>
+        <div class="hero__actions">
+          <a href={`${prefix}/leistungen/`} class="btn btn--primary">{c.ctaPrimary}</a>
+          <a href="https://www.hitzen-audio.de/shop/" class="btn btn--outline-light" target="_blank" rel="noopener">
+            {c.ctaShop}
+          </a>
+        </div>
+        <div class="hero__trust">
+          <div><strong>{c.t1Val}</strong><span>{c.t1Label}</span></div>
+          <div><strong>{c.t2Val}</strong><span>{c.t2Label}</span></div>
+          <div><strong>{c.t3Val}</strong><span>{c.t3Label}</span></div>
+        </div>
+      </div>
+      <div class="hero__media">
+        <Image src={heroImg} alt="Tobi Seitz" width={540} height={640} class="hero__img" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container">
+      <div class="section-head">
+        <span class="badge badge--blue">{c.secBadge}</span>
+        <h2>{c.secTitle}</h2>
+      </div>
+      <div class="grid grid--3">
+        <article class="card">
+          <span class="badge badge--pink">{c.c1Badge}</span>
+          <h3>{c.c1Title}</h3>
+          <p>{c.c1Desc}</p>
+          <a href={`${prefix}/leistungen/tonstudio/`} class="card-link">{c.c1Link}</a>
+        </article>
+        <article class="card">
+          <span class="badge badge--blue">{c.c2Badge}</span>
+          <h3>{c.c2Title}</h3>
+          <p>{c.c2Desc}</p>
+          <a href={`${prefix}/leistungen/gitarrenwerkstatt/`} class="card-link">{c.c2Link}</a>
+        </article>
+        <article class="card">
+          <span class="badge badge--pink">{c.c3Badge}</span>
+          <h3>{c.c3Title}</h3>
+          <p>{c.c3Desc}</p>
+          <a href={`${prefix}/leistungen/unterricht/`} class="card-link">{c.c3Link}</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-head">
+        <span class="badge badge--pink">{c.vidBadge}</span>
+        <h2>{c.vidTitle}</h2>
+      </div>
+      <div class="grid grid--2">
+        <YouTubeEmbed videoId="DlGeRgmpwcY" title="Samy Braysel – Always Smiling" />
+        <div class="card card--dark" style="display:flex;flex-direction:column;justify-content:center;gap:1rem;">
+          <span class="badge badge--dark">{c.v1Badge}</span>
+          <h3>{c.v1Title}</h3>
+          <p style="color:var(--text-muted-light);">{c.v1Desc}</p>
+          <div><a href={`${prefix}/releases/`} class="btn btn--pink">{c.v1Btn}</a></div>
+        </div>
+      </div>
+
+      <div class="grid grid--2" style="margin-top:2rem;">
+        <div class="card card--dark" style="display:flex;flex-direction:column;justify-content:center;gap:1rem;">
+          <span class="badge badge--blue">{c.v2Badge}</span>
+          <h3>{c.v2Title}</h3>
+          <p style="color:var(--text-muted-light);">{c.v2Desc}</p>
+          <div><a href={`${prefix}/videos/`} class="btn btn--outline-light">{c.v2Btn}</a></div>
+        </div>
+        <YouTubeEmbed videoId="sbbdq-efdGM" title="Podcast Interview: Tobi Seitz" />
+      </div>
+
+      <div class="grid grid--2" style="margin-top:2rem;">
+        <YouTubeEmbed videoId="VqQJYlZrvnM" title="Blindtest: Squier Strat vs. Fender Custom Shop" />
+        <div class="card card--dark" style="display:flex;flex-direction:column;justify-content:center;gap:1rem;">
+          <span class="badge badge--pink">{c.v3Badge}</span>
+          <h3>{c.v3Title}</h3>
+          <p style="color:var(--text-muted-light);">{c.v3Desc}</p>
+          <div><a href={`${prefix}/leistungen/gitarrenwerkstatt/`} class="btn btn--pink">{c.v3Btn}</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container cta-box">
+      <div>
+        <h2>{c.ctaTitle}</h2>
+        <p>{c.ctaDesc}</p>
+      </div>
+      <a href={`${prefix}/kontakt/`} class="btn btn--primary">{c.ctaBtn}</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 6rem 0 5rem;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(53, 77, 201, 0.28), transparent 45%),
+      radial-gradient(circle at 15% 80%, rgba(255, 195, 207, 0.16), transparent 45%),
+      var(--bg-dark);
+  }
+  .hero__grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; align-items: center; }
+  .hero__img { width: 100%; height: 440px; object-fit: cover; border-radius: var(--radius-lg); border: 1px solid var(--border-dark); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+  @media (max-width: 900px) { .hero__grid { grid-template-columns: 1fr; } .hero__img { height: 300px; } }
+  .hero__inner { max-width: 820px; margin: 0; }
+  .hero__title { font-size: clamp(2.4rem, 5vw, 4rem); margin-top: 1.25rem; }
+  .text-pink { color: var(--accent-pink); }
+  .hero__lead { margin-top: 1.25rem; font-size: 1.15rem; color: var(--text-muted-light); max-width: 65ch; }
+  .hero__actions { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+  .hero__trust { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--border-dark); display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.5rem; }
+  .hero__trust strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; color: var(--accent-pink); }
+  .hero__trust span { font-size: 0.85rem; color: var(--text-muted-light); }
+  .section-head { margin-bottom: 2.5rem; }
+  .section-head h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-top: 0.6rem; }
+  .card h3 { font-size: 1.35rem; }
+  .card p { color: var(--text-muted); font-size: 0.95rem; }
+  .card-link { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--accent-blue); }
+  .cta-box { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; padding: 2.5rem; border-radius: var(--radius-lg); background: var(--bg-light); border: 1px solid var(--border-light); }
+  .cta-box p { color: var(--text-muted); margin-top: 0.4rem; }
+</style>

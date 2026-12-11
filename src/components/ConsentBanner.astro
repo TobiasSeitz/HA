@@ -1,20 +1,25 @@
 ---
 // DSGVO-konformer Cookie-Consent-Banner + Google Analytics 4 (Consent Mode v2)
+import { getLangFromUrl } from '../i18n/ui';
 const GA_ID = 'G-6WWVJMX15S';
+const lang = getLangFromUrl(Astro.url);
+const isEn = lang === 'en';
 ---
 
-<div id="consent-banner" class="consent-banner" role="dialog" aria-label="Cookie-Einstellungen" hidden>
+<div id="consent-banner" class="consent-banner" role="dialog" aria-label={isEn ? 'Cookie Settings' : 'Cookie-Einstellungen'} hidden>
   <div class="consent-banner__inner">
     <div class="consent-banner__text">
-      <strong>Cookies in der Werkstatt? 🛠️</strong>
+      <strong>{isEn ? 'Cookies in the workshop? 🛠️' : 'Cookies in der Werkstatt? 🛠️'}</strong>
       <p>
-        Wir nutzen erst dann Google Analytics (Statistik) oder laden externe YouTube-Videos, wenn du ausdrücklich zustimmst. Schriftarten werden 100 % lokal geladen.
-        <a href="/datenschutz/">Datenschutzerklärung</a>
+        {isEn
+          ? 'We only load Google Analytics (statistics) or external YouTube/Spotify embeds after your explicit consent. Fonts are served 100% locally.'
+          : 'Wir nutzen erst dann Google Analytics (Statistik) oder laden externe YouTube-Videos, wenn du ausdrücklich zustimmst. Schriftarten werden 100 % lokal geladen.'}
+        <a href={isEn ? '/en/datenschutz/' : '/datenschutz/'}>{isEn ? 'Privacy Policy' : 'Datenschutzerklärung'}</a>
       </p>
     </div>
     <div class="consent-banner__actions">
-      <button type="button" id="consent-reject" class="btn btn--outline-light">Nur notwendige</button>
-      <button type="button" id="consent-accept" class="btn btn--pink">Alle akzeptieren</button>
+      <button type="button" id="consent-reject" class="btn btn--outline-light">{isEn ? 'Necessary only' : 'Nur notwendige'}</button>
+      <button type="button" id="consent-accept" class="btn btn--pink">{isEn ? 'Accept all' : 'Alle akzeptieren'}</button>
     </div>
   </div>
 </div>

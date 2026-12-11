@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import noirHero from '../../image-library/music-video-stills/noir-1.jpg';
+import samyImg from '../../image-library/projects/samy-braysel-fotgraf-christoph-leeb-edited.webp';
+import erbseImg from '../../image-library/projects/die-erbse-logo-bw-vector-lockup-black.png';
+import leonImg from '../../image-library/projects/Leon-Asen-Foto by Christoph Leeb-Linz.jpg';
+import maneImg from '../../image-library/tobi/Tobi with on guitars PitPit Custom Bass.jpg';
+
+interface Props { lang?: 'de' | 'en'; }
+const { lang = 'de' } = Astro.props;
+const isEn = lang === 'en';
+
+const projects = [
+  {
+    badge: isEn ? 'Solo Artist & Producer' : 'Solo-Künstler & Producer',
+    badgeClass: 'badge--pink',
+    title: 'Samy Braysel',
+    desc: isEn
+      ? 'My independent artist and producer persona (including single “Always Smiling”). Placeholder for full bio, links & audio samples.'
+      : 'Meine eigenständige Artist- und Producer-Persona (u. a. Single „Always Smiling“). Platzhalter für ausführliche Bio, Links & Hörproben.',
+    img: samyImg,
+    fit: 'cover',
+  },
+  {
+    badge: isEn ? 'YouTube Mega-Project' : 'YouTube-Mammutprojekt',
+    badgeClass: 'badge--blue',
+    title: 'Die Erbse',
+    desc: isEn
+      ? 'The ambitious YouTube project: covering and analyzing all 400 songs by Die Ärzte. Placeholder for video highlights & channel link.'
+      : 'Das Mammut-Vorhaben auf YouTube: Alle 400 Ärzte-Songs covern und analysieren. Platzhalter für Video-Highlights & Kanal-Link.',
+    img: erbseImg,
+    fit: 'contain',
+  },
+  {
+    badge: isEn ? 'Guitarist' : 'Gitarrist',
+    badgeClass: 'badge--pink',
+    title: 'Leon Asen Band',
+    desc: isEn
+      ? 'Live and studio guitarist in the Leon Asen Band. Placeholder for tour dates & releases.'
+      : 'Live- und Studio-Gitarrist in der Leon Asen Band. Platzhalter für aktuelle Termine & Releases.',
+    img: leonImg,
+    fit: 'cover',
+  },
+  {
+    badge: isEn ? 'Bassist' : 'Bassist',
+    badgeClass: 'badge--blue',
+    title: 'Måne und andere Himmelskörper',
+    desc: isEn
+      ? 'On bass with Måne und andere Himmelskörper. Placeholder for band info & music.'
+      : 'Am Bass bei Måne und andere Himmelskörper. Platzhalter für Band-Info & Musik.',
+    img: maneImg,
+    fit: 'cover',
+  },
+];
+---
+
+<BaseLayout title={isEn ? 'Current Bands & Projects | HITZEN audio' : 'Aktuelle Bands & Projekte | HITZEN audio'}>
+  <section class="section section--dark">
+    <div class="container">
+      <span class="badge badge--pink">{isEn ? 'Musical Projects' : 'Musikalische Projekte'}</span>
+      <h1 style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.75rem;">
+        {isEn ? 'Current Bands & Projects' : 'Aktuelle Bands & Projekte'}
+      </h1>
+      <p style="color:var(--text-muted-light);max-width:65ch;margin-top:1rem;margin-bottom:2rem;">
+        {isEn
+          ? 'Alongside running HITZEN audio, I am active in several musical projects as an artist, producer, guitarist, and bassist.'
+          : 'Neben meiner Arbeit als Inhaber von HITZEN audio bin ich in verschiedenen musikalischen Projekten als Artist, Producer, Gitarrist und Bassist aktiv.'}
+      </p>
+      <Image src={noirHero} alt="Musikvideo Still" width={1160} height={480} style="width:100%;height:340px;object-fit:cover;border-radius:16px;filter:grayscale(25%) contrast(1.05);" />
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container projects-grid">
+      {projects.map((p) => (
+        <article class="card project-card">
+          <div class="project-card__media">
+            <Image
+              src={p.img}
+              alt={p.title}
+              width={420}
+              height={560}
+              style={`width:100%;height:100%;object-fit:${p.fit};object-position:top center;border-radius:10px;background:#f5f4f0;`}
+            />
+          </div>
+          <div class="project-card__body">
+            <span class={`badge ${p.badgeClass}`}>{p.badge}</span>
+            <h3>{p.title}</h3>
+            <p style="color:var(--text-muted);">{p.desc}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 1.75rem; }
+  .project-card { display: grid; grid-template-columns: 190px 1fr; gap: 1.5rem; align-items: center; }
+  .project-card__media { width: 190px; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 10px; }
+  .project-card__body { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  @media (max-width: 600px) {
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-card__media { width: 100%; max-width: 280px; }
+  }
+</style>

@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import heroImg from '../../image-library/studio/mixing-room-1.jpg';
+import dawImg from '../../image-library/studio/daw.jpg';
+import mixing2Img from '../../image-library/studio/mixing-room-2.jpg';
+import basementImg from '../../image-library/studio/studio-basement.jpg';
+
+interface Props { lang?: 'de' | 'en'; }
+const { lang = 'de' } = Astro.props;
+const prefix = lang === 'en' ? '/en' : '';
+
+const copy = {
+  de: {
+    pageTitle: 'Tonstudio | HITZEN audio',
+    badge: 'Im Flow',
+    title: 'Vom Riff zum Release: Musikproduktion auf Industriestandard.',
+    lead: 'Als Musikproduzent bin ich ein „Bandmitglied auf Zeit“ – ich gebe Impulse und Feedback, koordiniere Aufnahmen und steuere Ideen bei. Du und ihr habt das Sagen.',
+    sTitle: 'Leistungen',
+    sItems: [
+      'Full Production: Gemeinsam am Arrangement & Sounddesign von der ersten Idee bis zum Master.',
+      'Mixing & Mastering: Druckvoll, transparent und bereit für Spotify & Co.',
+      'Real Instrument Replacement: Echte Schlagzeug-Energie oder Gitarrenwände statt steriler Plugins.',
+      'Songwriting: Impulse und frische Ideen für neue Songs.',
+    ],
+    pTitle: 'Preise 2026 (inkl. 19 % MwSt.)',
+    pItems: ['Mixing: ab 150 € / Song', 'Mastering: ab 80 € / Song', 'Produktion: Tagessatz ab 360 €', 'Recording: ab 30 € / Part und Song'],
+    pNote: '🤝 Budget knapp? Wir passen den Leistungsumfang gerne gemeinsam an.',
+    pBtn: 'Projekt anfragen →',
+    galTitle: 'Einblicke ins Studio',
+    gearTitle: 'Studio-Technik (Auszug)',
+    g1: 'DAW & Plug-Ins',
+    g2: 'Mikrofone, Interfaces & Preamps',
+    g3: 'Gitarren, Amps & Sonstige Instrumente',
+  },
+  en: {
+    pageTitle: 'Recording Studio | HITZEN audio',
+    badge: 'In the Flow',
+    title: 'From Riff to Release: Industry-Standard Music Production.',
+    lead: 'As a music producer, I act as a “temporary band member” – providing impulses and feedback, coordinating recordings, and contributing ideas. You always stay in the driver’s seat.',
+    sTitle: 'Services',
+    sItems: [
+      'Full Production: Collaborative arrangement & sound design from first idea to final master.',
+      'Mixing & Mastering: Punchy, transparent, and ready for Spotify & Co.',
+      'Real Instrument Replacement: Real drum energy or guitar walls instead of sterile plugins.',
+      'Songwriting: Fresh impulses and arrangement ideas for new songs.',
+    ],
+    pTitle: 'Rates 2026 (incl. 19% VAT)',
+    pItems: ['Mixing: from €150 / song', 'Mastering: from €80 / song', 'Production: day rate from €360', 'Recording: from €30 / part & song'],
+    pNote: '🤝 Tight budget? We’ll gladly tailor the scope to fit your needs.',
+    pBtn: 'Inquire about a project →',
+    galTitle: 'Inside the Studio',
+    gearTitle: 'Studio Gear (Excerpt)',
+    g1: 'DAW & Plug-Ins',
+    g2: 'Microphones, Interfaces & Preamps',
+    g3: 'Guitars, Amps & Other Instruments',
+  },
+};
+const c = copy[lang] ?? copy.de;
+---
+
+<BaseLayout title={c.pageTitle}>
+  <section class="section section--dark">
+    <div class="container">
+      <span class="badge badge--pink">{c.badge}</span>
+      <h1 style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.75rem;">{c.title}</h1>
+      <p style="color:var(--text-muted-light);max-width:65ch;margin-top:1rem;margin-bottom:2rem;">{c.lead}</p>
+      <Image src={heroImg} alt="HITZEN audio Tonstudio Mixing Room" width={1160} height={360} style="width:100%;height:280px;object-fit:cover;border-radius:16px;" />
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container grid grid--2">
+      <div class="card">
+        <h3>{c.sTitle}</h3>
+        <ul style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.75rem;color:var(--text-muted);">
+          {c.sItems.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div class="card">
+        <h3>{c.pTitle}</h3>
+        <ul style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.75rem;color:var(--text-muted);">
+          {c.pItems.map((item) => <li>{item}</li>)}
+        </ul>
+        <p style="font-size:0.9rem;color:var(--text-muted);">{c.pNote}</p>
+        <a href={`${prefix}/kontakt/`} class="btn btn--primary">{c.pBtn}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container">
+      <h2 style="margin-bottom:1.5rem;">{c.galTitle}</h2>
+      <div class="grid grid--3" style="margin-bottom:3rem;">
+        <Image src={dawImg} alt="DAW" width={480} height={340} style="width:100%;height:220px;object-fit:cover;border-radius:12px;" />
+        <Image src={mixing2Img} alt="Mixing Room" width={480} height={340} style="width:100%;height:220px;object-fit:cover;border-radius:12px;" />
+        <Image src={basementImg} alt="Live Recording Room" width={480} height={340} style="width:100%;height:220px;object-fit:cover;border-radius:12px;" />
+      </div>
+      <h2 style="margin-bottom:1.5rem;">{c.gearTitle}</h2>
+      <div style="display:flex;flex-direction:column;gap:0.75rem;">
+        <details class="card" style="padding:1.25rem;">
+          <summary style="font-family:'Space Grotesk',sans-serif;font-weight:700;cursor:pointer;">{c.g1}</summary>
+          <p style="margin-top:0.75rem;color:var(--text-muted);font-size:0.92rem;">Ableton Live 12, Pro Tools 2026, iZotope Music Production Suite, UAD (Distressor, SSL E, LA-2A, 1176, Galaxy Tape Echo), Celemony Melodyne, VocAlign 6, Native Instruments Guitar Rig 7.</p>
+        </details>
+        <details class="card" style="padding:1.25rem;">
+          <summary style="font-family:'Space Grotesk',sans-serif;font-weight:700;cursor:pointer;">{c.g2}</summary>
+          <p style="margin-top:0.75rem;color:var(--text-muted);font-size:0.92rem;">Shure SM7b, SM4, 3× SM57, Sennheiser MD421 Kompakt, AKG Perception 220, Tascam US-2000 16×2, Focusrite Scarlett 4i4, dbx 286s.</p>
+        </details>
+        <details class="card" style="padding:1.25rem;">
+          <summary style="font-family:'Space Grotesk',sans-serif;font-weight:700;cursor:pointer;">{c.g3}</summary>
+          <p style="margin-top:0.75rem;color:var(--text-muted);font-size:0.92rem;">Fender Custom Shop ’62 Stratocaster, Gibson Les Paul Standard 50s, Gibson SG Classic (P90), Fender SuperSonic 22, Princeton Reverb, Marshall JCM900, W. Hoffmann Klavier, Tama Rockstar Drumkit.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

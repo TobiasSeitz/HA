@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import YouTubeEmbed from '../components/YouTubeEmbed.astro';
+import { Image } from 'astro:assets';
+import heroImg from '../../image-library/gitarren/gibson-LP-Standard-50s-2021-Horizontal-Centershot.jpg';
+
+interface Props { lang?: 'de' | 'en'; }
+const { lang = 'de' } = Astro.props;
+const isEn = lang === 'en';
+---
+
+<BaseLayout title="Videos | HITZEN audio">
+  <section class="section section--dark">
+    <div class="container">
+      <span class="badge badge--pink">{isEn ? 'YouTube & Workshop' : 'YouTube & Werkstatt'}</span>
+      <h1 style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.75rem;">
+        {isEn ? 'Videos, Music Videos & Gear Tests' : 'Videos, Musikvideos & Testberichte'}
+      </h1>
+      <p style="color:var(--text-muted-light);max-width:65ch;margin-top:1rem;margin-bottom:2rem;">
+        {isEn
+          ? 'Music videos, interviews & press, plus gear reviews and workshop videos – all videos load GDPR-compliant only after your click.'
+          : 'Musikvideos, Interviews & Presse sowie Testberichte und Werkstattvideos – alle Videos laden DSGVO-konform erst nach deinem Klick.'}
+      </p>
+      <Image src={heroImg} alt="Gibson Les Paul Standard" width={1160} height={360} style="width:100%;height:260px;object-fit:cover;border-radius:16px;" />
+    </div>
+  </section>
+
+  <section class="section section--dark" style="padding-top:2rem;">
+    <div class="container" style="display:flex;flex-direction:column;gap:2.5rem;">
+      <div class="grid grid--2">
+        <YouTubeEmbed videoId="DlGeRgmpwcY" title="Samy Braysel – Always Smiling" />
+        <div class="card card--dark" style="display:flex;flex-direction:column;justify-content:center;gap:1rem;">
+          <span class="badge badge--pink">{isEn ? 'Music Videos' : 'Musikvideos'}</span>
+          <h3>Samy Braysel – Always Smiling</h3>
+          <p style="color:var(--text-muted-light);">
+            {isEn
+              ? '40 seconds of acoustic guitar and vocals, then a massive wall of guitars crashes in. Pure punk rock.'
+              : '40 Sekunden Gitarre und Gesang, dann bricht eine Gitarrenwand über dich herein. Punk vom Feinsten.'}
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid--2">
+        <div class="card card--dark" style="display:flex;flex-direction:column;justify-content:center;gap:1rem;">
+          <span class="badge badge--blue">{isEn ? 'Interviews & Press' : 'Interviews & Presse'}</span>
+          <h3>{isEn ? 'Podcast Interview on HITZEN audio & Projects' : 'Podcast-Interview über HITZEN audio & Projekte'}</h3>
+          <p style="color:var(--text-muted-light);">
+            {isEn
+              ? 'Talking about my workflow in the recording studio, the guitar workshop, and my current musical projects.'
+              : 'Im Gespräch über meine Arbeitsweise im Tonstudio, die Gitarrenwerkstatt und meine musikalischen Projekte.'}
+          </p>
+        </div>
+        <YouTubeEmbed videoId="sbbdq-efdGM" title="Podcast Interview: Tobi Seitz" />
+      </div>
+
+      <div class="grid grid--2">
+        <YouTubeEmbed videoId="VqQJYlZrvnM" title="Blind Test: Squier Strat vs. Fender Custom Shop" />
+        <div class="card card--dark" style="display:flex;flex-direction:column;justify-content:center;gap:1rem;">
+          <span class="badge badge--pink">{isEn ? 'Gear Tests & Workshop Videos' : 'Testberichte & Werkstattvideos'}</span>
+          <h3>{isEn ? 'Blind Test: 6 Strats Compared' : 'Blindtest: 6 Strats im Soundvergleich'}</h3>
+          <p style="color:var(--text-muted-light);">
+            {isEn
+              ? 'Can you tell an affordable Squier Strat apart from an expensive Custom Shop Strat? Put your ears to the test.'
+              : 'Kannst du eine günstige Squier Strat von einer teuren Custom Shop Strat unterscheiden? Teste dich in diesem Blindtest.'}
+          </p>
+          <div>
+            <a href="https://www.youtube.com/@hitzen-audio" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light">
+              {isEn ? 'More on YouTube ↗' : 'Mehr auf YouTube ↗'}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

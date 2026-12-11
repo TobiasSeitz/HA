@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+interface Props { lang?: 'de' | 'en'; }
+const { lang = 'de' } = Astro.props;
+const isEn = lang === 'en';
+---
+
+<BaseLayout title={isEn ? 'Privacy Policy | HITZEN audio' : 'Datenschutzerklärung | HITZEN audio'}>
+  <section class="section section--dark">
+    <div class="container">
+      <span class="badge badge--pink">{isEn ? 'GDPR' : 'DSGVO'}</span>
+      <h1 style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.75rem;">{isEn ? 'Privacy Policy' : 'Datenschutzerklärung'}</h1>
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container" style="max-width:760px;margin:0;display:flex;flex-direction:column;gap:1.5rem;color:var(--text-muted);">
+      <div>
+        <h3 style="color:var(--text-dark);">{isEn ? '1. Data Controller' : '1. Verantwortlicher'}</h3>
+        <p style="margin-top:0.5rem;">
+          Dr. Tobias Seitz, Stadlecker Weg 5, 84375 Kirchdorf am Inn (info@hitzen-audio.de).
+        </p>
+      </div>
+      <div>
+        <h3 style="color:var(--text-dark);">2. Hosting</h3>
+        <p style="margin-top:0.5rem;">
+          {isEn
+            ? 'We host this website with one.com (One.com Group AB, Carlsgatan 3, 211 20 Malmö, Sweden), which processes server logfiles based on Art. 6 (1) (f) GDPR.'
+            : 'Wir hosten unsere Website bei one.com (One.com Group AB, Carlsgatan 3, 211 20 Malmö, Schweden). Die Verarbeitung von Server-Logfiles erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO.'}
+        </p>
+      </div>
+      <div>
+        <h3 style="color:var(--text-dark);">{isEn ? '3. Consent, Analytics & External Media' : '3. Einwilligung, Analytics & Externe Medien'}</h3>
+        <p style="margin-top:0.5rem;">
+          <strong>Google Analytics 4 (Consent Mode v2):</strong> {isEn ? 'Only loaded after explicit consent in the cookie banner.' : 'Wird ausschließlich nach ausdrücklicher Einwilligung im Cookie-Banner geladen (ID: G-6WWVJMX15S).'}
+        </p>
+        <p style="margin-top:0.5rem;">
+          <strong>YouTube &amp; Spotify (2-Klick):</strong> {isEn ? 'External embeds load only after click or consent.' : 'Werden erst nach aktivem Klick oder Einwilligung geladen.'}
+        </p>
+        <p style="margin-top:0.5rem;">
+          <strong>{isEn ? 'Local Fonts:' : 'Lokale Schriftarten:'}</strong> {isEn ? 'Served 100% locally. No connection to Google Fonts.' : 'Werden zu 100 % lokal ausgeliefert. Keine Verbindung zu Google Fonts.'}
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

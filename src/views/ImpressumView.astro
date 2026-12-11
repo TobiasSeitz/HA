@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+interface Props { lang?: 'de' | 'en'; }
+const { lang = 'de' } = Astro.props;
+const isEn = lang === 'en';
+---
+
+<BaseLayout title={isEn ? 'Imprint | HITZEN audio' : 'Impressum | HITZEN audio'}>
+  <section class="section section--dark">
+    <div class="container">
+      <span class="badge badge--pink">{isEn ? 'Legal Notice' : 'Rechtliches'}</span>
+      <h1 style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.75rem;">{isEn ? 'Imprint' : 'Impressum'}</h1>
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container" style="max-width:760px;margin:0;display:flex;flex-direction:column;gap:1.5rem;">
+      <div>
+        <h3>{isEn ? 'Information pursuant to § 5 TMG' : 'Angaben gemäß § 5 TMG'}</h3>
+        <p style="color:var(--text-muted);margin-top:0.5rem;">
+          HITZEN audio<br />Dr. Tobias Seitz<br />Stadlecker Weg 5<br />84375 Kirchdorf am Inn
+        </p>
+        <p style="color:var(--text-muted);margin-top:0.5rem;">
+          {isEn ? 'Phone:' : 'Telefon:'} +49 8571 92 42 808<br />
+          {isEn ? 'Email:' : 'E-Mail:'} info@hitzen-audio.de<br />
+          {isEn ? 'Website:' : 'Webseite:'} hitzen-audio.de
+        </p>
+      </div>
+      <div>
+        <h3>{isEn ? 'VAT ID' : 'Umsatzsteuer-ID'}</h3>
+        <p style="color:var(--text-muted);margin-top:0.5rem;">
+          {isEn ? 'VAT Identification Number pursuant to § 27 a UStG: DE458772262' : 'Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: DE458772262'}
+        </p>
+      </div>
+      <div>
+        <h3>{isEn ? 'Editorially Responsible' : 'Redaktionell verantwortlich'}</h3>
+        <p style="color:var(--text-muted);margin-top:0.5rem;">Dr. Tobias Seitz, Stadlecker Weg 5, 84375 Kirchdorf am Inn</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

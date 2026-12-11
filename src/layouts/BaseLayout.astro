@@ -5,6 +5,14 @@ import '@fontsource/inter/400.css';
 import '@fontsource/inter/600.css';
 import '../styles/global.css';
 import ConsentBanner from '../components/ConsentBanner.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const prefix = lang === 'en' ? '/en' : '';
+const switchHref = lang === 'en'
+  ? (Astro.url.pathname.replace(/^\/en/, '') || '/')
+  : `/en${Astro.url.pathname}`;
 
 interface Props {
   title: string;
@@ -18,7 +26,7 @@ const {
 ---
 
 <!doctype html>
-<html lang="de">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -29,7 +37,7 @@ const {
   <body>
     <header class="site-header">
       <div class="container site-header__inner">
-        <a href="/" class="site-logo" aria-label="HITZEN audio Startseite">
+        <a href={`${prefix}/`} class="site-logo" aria-label="HITZEN audio">
           <img src="/images/logo-light.png" alt="HITZEN audio Logo" height="36" />
         </a>
 
@@ -46,31 +54,31 @@ const {
 
         <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
           <div class="nav-dropdown">
-            <a href="/leistungen/" class="nav-dropdown__trigger">Leistungen ▾</a>
+            <a href={`${prefix}/leistungen/`} class="nav-dropdown__trigger">{t('nav.services')} ▾</a>
             <div class="nav-dropdown__menu">
-              <a href="/leistungen/">Alle Leistungen</a>
-              <a href="/leistungen/tonstudio/">Tonstudio</a>
-              <a href="/leistungen/gitarrenwerkstatt/">Gitarrenwerkstatt</a>
-              <a href="/leistungen/unterricht/">Unterricht & Coaching</a>
-              <a href="/leistungen/an-und-verkauf/">An- und Verkauf</a>
+              <a href={`${prefix}/leistungen/`}>{t('nav.services.all')}</a>
+              <a href={`${prefix}/leistungen/tonstudio/`}>{t('nav.studio')}</a>
+              <a href={`${prefix}/leistungen/gitarrenwerkstatt/`}>{t('nav.workshop')}</a>
+              <a href={`${prefix}/leistungen/unterricht/`}>{t('nav.lessons')}</a>
+              <a href={`${prefix}/leistungen/an-und-verkauf/`}>{t('nav.trade')}</a>
             </div>
           </div>
           <div class="nav-dropdown">
-            <a href="/releases/" class="nav-dropdown__trigger">News ▾</a>
+            <a href={`${prefix}/releases/`} class="nav-dropdown__trigger">{t('nav.news')} ▾</a>
             <div class="nav-dropdown__menu">
-              <a href="/releases/">Releases</a>
-              <a href="/videos/">Videos</a>
-              <a href="/werkstatttagebuch/">Werkstatttagebuch</a>
+              <a href={`${prefix}/releases/`}>{t('nav.releases')}</a>
+              <a href={`${prefix}/videos/`}>{t('nav.videos')}</a>
+              <a href={`${prefix}/werkstatttagebuch/`}>{t('nav.diary')}</a>
             </div>
           </div>
           <div class="nav-dropdown">
-            <a href="/ueber-mich/" class="nav-dropdown__trigger">Über Mich ▾</a>
+            <a href={`${prefix}/ueber-mich/`} class="nav-dropdown__trigger">{t('nav.about')} ▾</a>
             <div class="nav-dropdown__menu">
-              <a href="/ueber-mich/">Musik-Bio</a>
-              <a href="/ueber-mich/projekte/">Aktuelle Bands & Projekte</a>
+              <a href={`${prefix}/ueber-mich/`}>{t('nav.bio')}</a>
+              <a href={`${prefix}/ueber-mich/projekte/`}>{t('nav.projects')}</a>
             </div>
           </div>
-          <a href="/kontakt/">Kontakt</a>
+          <a href={`${prefix}/kontakt/`}>{t('nav.contact')}</a>
           <div class="nav-socials" aria-label="Social Media">
             <a href="https://www.instagram.com/hitzen.audio/" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
@@ -82,7 +90,10 @@ const {
               <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 2.89 3.49 2.8 1.13-.02 2.22-.64 2.75-1.63.3-.53.44-1.14.44-1.75.02-4.52.01-9.04.01-13.56.01-.3-.02-.6-.02-.9z"/></svg>
             </a>
           </div>
-          <a href="https://www.hitzen-audio.de/shop/" class="nav-shop" target="_blank" rel="noopener">Shop ↗</a>
+          <a href="https://www.hitzen-audio.de/shop/" class="nav-shop" target="_blank" rel="noopener">{t('nav.shop')}</a>
+          <a href={switchHref} class="lang-switch" title={lang === 'de' ? 'Switch to English' : 'Auf Deutsch wechseln'}>
+            {lang === 'de' ? 'EN' : 'DE'}
+          </a>
         </nav>
       </div>
     </header>
@@ -96,7 +107,7 @@ const {
         <div>
           <img src="/images/logo-light.png" alt="HITZEN audio" height="32" />
           <p class="site-footer__tagline">
-            Deine Musikwerkstatt in Kirchdorf am Inn. Sound, Service, Skills.
+            {t('footer.tagline')}
           </p>
           <form
             class="newsletter-form"
@@ -104,7 +115,7 @@ const {
             method="post"
             target="_blank"
           >
-            <label for="newsletter-email" class="newsletter-label">Newsletter (Werkstatt & Releases)</label>
+            <label for="newsletter-email" class="newsletter-label">{t('footer.newsletter')}</label>
             <div class="newsletter-row">
               <input
                 id="newsletter-email"
@@ -116,34 +127,34 @@ const {
               <input type="hidden" name="action" value="subscribe" />
               <input type="hidden" name="source" value="widget" />
               <input type="hidden" name="sub-type" value="widget" />
-              <button type="submit" class="btn btn--pink newsletter-btn">Eintragen</button>
+              <button type="submit" class="btn btn--pink newsletter-btn">{t('footer.subscribe')}</button>
             </div>
           </form>
         </div>
         <div>
-          <h4>Leistungen</h4>
+          <h4>{t('nav.services')}</h4>
           <ul>
-            <li><a href="/leistungen/tonstudio/">Tonstudio</a></li>
-            <li><a href="/leistungen/gitarrenwerkstatt/">Gitarrenwerkstatt</a></li>
-            <li><a href="/leistungen/unterricht/">Unterricht & Coaching</a></li>
-            <li><a href="/leistungen/an-und-verkauf/">An- und Verkauf</a></li>
+            <li><a href={`${prefix}/leistungen/tonstudio/`}>{t('nav.studio')}</a></li>
+            <li><a href={`${prefix}/leistungen/gitarrenwerkstatt/`}>{t('nav.workshop')}</a></li>
+            <li><a href={`${prefix}/leistungen/unterricht/`}>{t('nav.lessons')}</a></li>
+            <li><a href={`${prefix}/leistungen/an-und-verkauf/`}>{t('nav.trade')}</a></li>
           </ul>
         </div>
         <div>
-          <h4>Mehr</h4>
+          <h4>{t('footer.more')}</h4>
           <ul>
-            <li><a href="/ueber-mich/">Über Mich</a></li>
-            <li><a href="/releases/">Releases</a></li>
-            <li><a href="/kontakt/">Kontakt</a></li>
-            <li><a href="https://www.hitzen-audio.de/shop/" target="_blank" rel="noopener">Online Shop ↗</a></li>
+            <li><a href={`${prefix}/ueber-mich/`}>{t('nav.bio')}</a></li>
+            <li><a href={`${prefix}/releases/`}>{t('nav.releases')}</a></li>
+            <li><a href={`${prefix}/kontakt/`}>{t('nav.contact')}</a></li>
+            <li><a href="https://www.hitzen-audio.de/shop/" target="_blank" rel="noopener">{t('nav.shop')}</a></li>
           </ul>
         </div>
         <div>
-          <h4>Rechtliches</h4>
+          <h4>{t('footer.legal')}</h4>
           <ul>
-            <li><a href="/impressum/">Impressum</a></li>
-            <li><a href="/datenschutz/">Datenschutz</a></li>
-            <li><button type="button" class="footer-link-btn" onclick="window.openConsentSettings?.()">Cookie-Einstellungen</button></li>
+            <li><a href={`${prefix}/impressum/`}>{t('footer.imprint')}</a></li>
+            <li><a href={`${prefix}/datenschutz/`}>{t('footer.privacy')}</a></li>
+            <li><button type="button" class="footer-link-btn" onclick="window.openConsentSettings?.()">{t('footer.cookies')}</button></li>
           </ul>
         </div>
       </div>
@@ -268,6 +279,18 @@ const {
     color: var(--text-muted-light);
   }
   .nav-socials a:hover {
+    border-color: var(--accent-pink);
+    color: var(--accent-pink);
+  }
+  .lang-switch {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.3rem 0.65rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-dark);
+    color: var(--text-muted-light);
+  }
+  .lang-switch:hover {
     border-color: var(--accent-pink);
     color: var(--accent-pink);
   }

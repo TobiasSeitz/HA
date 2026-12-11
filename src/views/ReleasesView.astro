@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SpotifyEmbed from '../components/SpotifyEmbed.astro';
+import { Image } from 'astro:assets';
+
+import coverWhiteChristmas from '../../image-library/release-covers/nadinesings-white-christmas-single-cover.jpg';
+import coverChristmasBabe from '../../image-library/release-covers/maxi-lebaro-be-my-christmas-babe-single-cover.webp';
+import coverAlwaysSmiling from '../../image-library/release-covers/samy-braysel-always-smiling-single-cover.webp';
+import coverDaydream from '../../image-library/release-covers/nadinesings-daydream-single-cover.webp';
+import coverFirstSeason from '../../image-library/release-covers/confusion-of-chiffchaffs-first-season-album-cover.webp';
+import coverWalls from '../../image-library/release-covers/vena-walls-single-cover.webp';
+import coverTuxedo from '../../image-library/release-covers/ron-jambo-tuxedo-torpedo-single-cover.webp';
+import coverWait from '../../image-library/release-covers/maxi-lebaro-wait-for-nothing-single-cover.webp';
+import coverBaem from '../../image-library/release-covers/ron-jambo-baem-album-cover.webp';
+import coverMojo from '../../image-library/release-covers/ron-jambo-mojo-dojo-album-cover.webp';
+
+interface Props { lang?: 'de' | 'en'; }
+const { lang = 'de' } = Astro.props;
+const isEn = lang === 'en';
+
+const releases = [
+  { title: 'Nadinesings – White Christmas', date: '08.12.2026', role: 'Coaching, Producer, Mix, Master', de: 'Durch den gesamten Entstehungsprozess gecoacht und produziert.', en: 'Coached and produced throughout the entire creative process.', cover: coverWhiteChristmas },
+  { title: 'Maxi Lebaro – Be my Christmas Babe', date: '20.11.2026', role: 'Producer, Komponist, Performer', de: 'Upbeat Christmas Hit – alle Instrumente eingespielt.', en: 'Upbeat Christmas hit – all instruments performed in-house.', cover: coverChristmasBabe },
+  { title: 'Samy Braysel – Always Smiling', date: '23.10.2026', role: 'Producer, Artist', de: 'Punk-Rock Brett vom Multi-Instrumentalisten Samy Braysel.', en: 'Punk-rock wall of sound by multi-instrumentalist Samy Braysel.', cover: coverAlwaysSmiling },
+  { title: 'Nadinesings – Daydream', date: '14.10.2026', role: 'Producer, Mix, Master', de: 'Vom Songwriting-Coaching bis zum fertigen Release.', en: 'From songwriting coaching to the final release.', cover: coverDaydream },
+  { title: 'Confusion of Chiffchaffs – First Season', date: '28.08.2026', role: 'Producer, Composer', de: 'Instrumentale LoFi-Skizzen inspiriert von Khruangbin.', en: 'Instrumental LoFi sketches inspired by Khruangbin.', cover: coverFirstSeason },
+  { title: 'VENA – Walls', date: '03.07.2026', role: 'Producer, Mix', de: 'Debütsingle der Newcomerin Vena.', en: 'Debut single by newcomer Vena.', cover: coverWalls },
+  { title: 'Ron Jambo – Tuxedo Torpedo', date: '26.06.2026', role: 'Producer, Musiker, Mix, Master', de: 'Single-Produktion.', en: 'Single production.', cover: coverTuxedo },
+  { title: 'Maxi Lebaro – Wait for Nothing', date: '19.06.2026', role: 'Producer, Recording', de: 'Single-Produktion.', en: 'Single production.', cover: coverWait },
+  { title: 'Ron Jambo – Mojo Dojo', date: '14.11.2014', role: 'Producer, Musiker', de: 'Album-Release mit Ron Jambo.', en: 'Album release with Ron Jambo.', cover: coverMojo },
+  { title: 'Ron Jambo – Bäm!', date: '20.01.2012', role: 'Producer, Musiker', de: 'Album-Release mit Ron Jambo.', en: 'Album release with Ron Jambo.', cover: coverBaem },
+];
+---
+
+<BaseLayout title="Releases | HITZEN audio">
+  <section class="section section--dark">
+    <div class="container">
+      <span class="badge badge--pink">{isEn ? 'Discography' : 'Diskografie'}</span>
+      <h1 style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.75rem;">
+        {isEn ? 'Releases & Productions' : 'Releases & Produktionen'}
+      </h1>
+      <p style="color:var(--text-muted-light);max-width:60ch;margin-top:1rem;margin-bottom:2rem;">
+        {isEn
+          ? 'A selection of projects I contributed to as producer, musician, mixing, or mastering engineer.'
+          : 'Auswahl an Projekten, an denen ich als Producer, Musiker, Mixing- oder Mastering-Engineer mitgewirkt habe.'}
+      </p>
+      <SpotifyEmbed
+        src="https://open.spotify.com/embed/playlist/6T2G6w7eAwTv5xC1iDMcB8?utm_source=generator&theme=0&si=c20aa5b3fe9e45df"
+        title="HITZEN audio – Releases Playlist"
+      />
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container grid grid--2">
+      {releases.map((r) => (
+        <article class="card">
+          <Image src={r.cover} alt={r.title} width={480} height={480} style="width:100%;height:220px;object-fit:cover;border-radius:10px;" />
+          <span class="badge badge--blue">{r.role}</span>
+          <h3>{r.title}</h3>
+          <p style="font-size:0.85rem;color:var(--text-muted);">{isEn ? 'Release:' : 'VÖ:'} {r.date}</p>
+          <p style="color:var(--text-muted);">{isEn ? r.en : r.de}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

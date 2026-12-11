@@ -1,23 +1,27 @@
 ---
+import { getLangFromUrl } from '../i18n/ui';
+
 interface Props {
   videoId: string;
   title: string;
 }
 
 const { videoId, title } = Astro.props;
+const isEn = getLangFromUrl(Astro.url) === 'en';
 ---
 
 <div class="yt-placeholder" data-video-id={videoId} data-title={title}>
   <div class="yt-placeholder__overlay">
-    <span class="badge badge--pink">Externe Medien · YouTube</span>
+    <span class="badge badge--pink">{isEn ? 'External Media · YouTube' : 'Externe Medien · YouTube'}</span>
     <p class="yt-placeholder__title">{title}</p>
     <p class="yt-placeholder__info">
-      Um dieses Video direkt hier abzuspielen, erlaube bitte das Laden von YouTube-Inhalten.
-      Alternativ kannst du es direkt auf YouTube öffnen.
+      {isEn
+        ? 'To play this video directly here, please allow loading YouTube content. Alternatively, you can open it on YouTube.'
+        : 'Um dieses Video direkt hier abzuspielen, erlaube bitte das Laden von YouTube-Inhalten. Alternativ kannst du es direkt auf YouTube öffnen.'}
     </p>
     <div class="yt-placeholder__actions">
       <button type="button" class="btn btn--primary yt-load-btn">
-        ▶ YouTube aktivieren &amp; abspielen
+        {isEn ? '▶ Enable YouTube & play' : '▶ YouTube aktivieren & abspielen'}
       </button>
       <a
         href={`https://youtu.be/${videoId}`}
@@ -25,7 +29,7 @@ const { videoId, title } = Astro.props;
         rel="noopener noreferrer"
         class="btn btn--outline-light"
       >
-        Auf YouTube ansehen ↗
+        {isEn ? 'Watch on YouTube ↗' : 'Auf YouTube ansehen ↗'}
       </a>
     </div>
   </div>

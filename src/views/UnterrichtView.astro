@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import heroImg from '../../image-library/tobi/tobi-seitz-portrait.jpg';
+
+interface Props { lang?: 'de' | 'en'; }
+const { lang = 'de' } = Astro.props;
+const prefix = lang === 'en' ? '/en' : '';
+
+const copy = {
+  de: {
+    pageTitle: 'Unterricht & Coaching | HITZEN audio',
+    badge: 'Seit 2004 · Für Einsteiger & Fortgeschrittene',
+    title: 'Gitarre spielen lernen – mit dem geduldigsten Lehrer der Welt.',
+    lead: 'In Kirchdorf am Inn (Tonstudio-Umgebung statt steriler Musikschule) oder online. Kein stures Notenlernen, sondern Rhythmus, Technik, Sound und Spielfreude.',
+    oTitle: 'Angebote',
+    oItems: [
+      'Einzelunterricht: Individuelle Betreuung für maximalen Fortschritt.',
+      'Workshops & Gruppen: Improvisation-Basics, Effektgeräte-Kunde, Homerecording.',
+      'Coaching für Songwriter: Bessere Riffs und eigene Songs schreiben.',
+    ],
+    pTitle: 'Preise & Flexibilität',
+    pText1: '15 € pro 15-Minuten-Einheit (60 € / Stunde). Du wählst 30, 45 oder 60 Minuten. Bezahlt wird flexibel per 5er- oder 10er-Karte (1 Jahr gültig) – keine Vertragsbindung!',
+    pText2: '☕ Parkplätze direkt vor der Tür, guter Kaffee oder kalte Getränke inklusive.',
+    btnTrial: 'Kostenlose Probestunde anfragen →',
+    btnPdf: 'Preisübersicht (PDF) ↗',
+  },
+  en: {
+    pageTitle: 'Lessons & Coaching | HITZEN audio',
+    badge: 'Since 2004 · Beginners & Advanced',
+    title: 'Learn Guitar – with the Most Patient Teacher in the World.',
+    lead: 'In Kirchdorf am Inn (real recording studio atmosphere instead of sterile music schools) or online. No rigid sight-reading drills – focus on rhythm, technique, tone, and joy of playing.',
+    oTitle: 'Offerings',
+    oItems: [
+      '1-on-1 Lessons: Tailored coaching for maximum progress.',
+      'Workshops & Groups: Improvisation basics, effects pedals, homerecording.',
+      'Songwriter Coaching: Write stronger riffs and complete songs.',
+    ],
+    pTitle: 'Pricing & Flexibility',
+    pText1: '€15 per 15-minute unit (€60 / hour). Choose 30, 45, or 60 minutes. Pay flexibly via 5- or 10-session cards (valid for 1 year) – no contract lock-in!',
+    pText2: '☕ Free parking right outside, great coffee or cold drinks included.',
+    btnTrial: 'Request a free trial →',
+    btnPdf: 'Price Overview (PDF) ↗',
+  },
+};
+const c = copy[lang] ?? copy.de;
+---
+
+<BaseLayout title={c.pageTitle}>
+  <section class="section section--dark">
+    <div class="container">
+      <span class="badge badge--pink">{c.badge}</span>
+      <h1 style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.75rem;">{c.title}</h1>
+      <p style="color:var(--text-muted-light);max-width:65ch;margin-top:1rem;margin-bottom:2rem;">{c.lead}</p>
+      <Image src={heroImg} alt="Gitarrenunterricht" width={1160} height={400} style="width:100%;height:260px;object-fit:cover;object-position:center;border-radius:16px;" />
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container grid grid--2">
+      <div class="card">
+        <h3>{c.oTitle}</h3>
+        <ul style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.75rem;color:var(--text-muted);">
+          {c.oItems.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div class="card">
+        <h3>{c.pTitle}</h3>
+        <p style="color:var(--text-muted);">{c.pText1}</p>
+        <p style="color:var(--text-muted);font-size:0.9rem;">{c.pText2}</p>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+          <a href={`${prefix}/kontakt/`} class="btn btn--primary">{c.btnTrial}</a>
+          <a href="https://www-static.hitzen-audio.de/wp-content/uploads/2026/07/HITZEN-audio-Preisliste-Coaching-Gitarre-Songwriting.pdf" class="btn btn--outline-dark" target="_blank" rel="noopener">{c.btnPdf}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

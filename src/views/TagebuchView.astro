@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props { lang?: 'de' | 'en'; }
+const { lang = 'de' } = Astro.props;
+const isEn = lang === 'en';
+---
+
+<BaseLayout title={isEn ? 'Workshop Diary | HITZEN audio' : 'Werkstatttagebuch | HITZEN audio'}>
+  <section class="section section--dark">
+    <div class="container">
+      <span class="badge badge--pink">{isEn ? 'Repair Logs & Guitar Stories' : 'Reparaturberichte & Gitarren-Stories'}</span>
+      <h1 style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.75rem;">
+        {isEn ? 'Workshop Diary' : 'Werkstatttagebuch'}
+      </h1>
+      <p style="color:var(--text-muted-light);max-width:65ch;margin-top:1rem;">
+        {isEn
+          ? 'Soon I’ll be sharing regular stories about exciting repair jobs, broken neck restorations, setups, and special guitars that came through my workshop.'
+          : 'Hier berichte ich bald regelmäßig über spannende Reparaturarbeiten, Halsbrüche, Setups und besondere Gitarren, die ich in der Werkstatt herrichten durfte.'}
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container grid grid--2">
+      <article class="card">
+        <span class="badge badge--blue">{isEn ? 'Coming Soon' : 'Demnächst'}</span>
+        <h3>{isEn ? 'Broken Neck Repair: Giving a Snapped Neck a Second Life' : 'Halsbruch-Reparatur: Wie ein gebrochener Hals ein zweites Leben bekommt'}</h3>
+        <p style="color:var(--text-muted);">
+          {isEn ? 'Placeholder for the first detailed workshop report with before/after photos.' : 'Platzhalter für den ersten ausführlichen Werkstattbericht mit Vorher-/Nachher-Fotos.'}
+        </p>
+      </article>
+      <article class="card">
+        <span class="badge badge--pink">{isEn ? 'Coming Soon' : 'Demnächst'}</span>
+        <h3>{isEn ? 'The Zen Setup: Millimeter Precision for Butter-Smooth Playability' : 'Das Zen Setup: Millimeterarbeit für butterweiche Bespielbarkeit'}</h3>
+        <p style="color:var(--text-muted);">
+          {isEn ? 'Placeholder for an inside look at fret leveling, intonation, and electronics service.' : 'Platzhalter für einen Einblick in Bundabrichtung, Intonation und Elektronik-Service.'}
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

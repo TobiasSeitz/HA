@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import heroImg from '../../image-library/gitarren/Gibson-LP-Standard-50s-2021-Body-OffCenter-1.jpg';
+
+interface Props { lang?: 'de' | 'en'; }
+const { lang = 'de' } = Astro.props;
+const prefix = lang === 'en' ? '/en' : '';
+
+const copy = {
+  de: {
+    pageTitle: 'Leistungen | HITZEN audio',
+    badge: 'Überblick',
+    title: 'Leistungen bei HITZEN audio',
+    lead: 'Alles aus einer Hand in Kirchdorf am Inn – mit klaren Preisen, persönlicher Beratung und echter Leidenschaft.',
+    cards: [
+      { badge: 'Mixing · Mastering · Produktion', badgeClass: 'badge--blue', title: 'Tonstudio', desc: 'Full Production, Mixing, Mastering, Real Instrument Replacement & Songwriting.', href: '/leistungen/tonstudio/', btn: 'Zum Tonstudio →' },
+      { badge: 'Nach Vereinbarung', badgeClass: 'badge--pink', title: 'Gitarrenwerkstatt', desc: 'Das Zen Setup: Saitenlage, Intonation, Bundarbeit, Elektronik-Service & Mods.', href: '/leistungen/gitarrenwerkstatt/', btn: 'Zur Werkstatt →' },
+      { badge: 'Ab 15 € / 15 Min.', badgeClass: 'badge--blue', title: 'Unterricht & Coaching', desc: 'Einzelunterricht, Workshops & Songwriting-Coaching ohne Vertragsbindung.', href: '/leistungen/unterricht/', btn: 'Zum Unterricht →' },
+      { badge: 'Fender, Gibson, PRS & Co.', badgeClass: 'badge--pink', title: 'An- und Verkauf', desc: 'Faire Ankaufspreise und handverlesene, generalüberholte Gebrauchtgitarren.', href: '/leistungen/an-und-verkauf/', btn: 'Zum An- & Verkauf →' },
+    ],
+  },
+  en: {
+    pageTitle: 'Services | HITZEN audio',
+    badge: 'Overview',
+    title: 'Services at HITZEN audio',
+    lead: 'Everything under one roof in Kirchdorf am Inn – transparent pricing, personal advice, and genuine passion.',
+    cards: [
+      { badge: 'Mixing · Mastering · Production', badgeClass: 'badge--blue', title: 'Recording Studio', desc: 'Full Production, Mixing, Mastering, Real Instrument Replacement & Songwriting.', href: '/leistungen/tonstudio/', btn: 'To the Studio →' },
+      { badge: 'By Appointment', badgeClass: 'badge--pink', title: 'Guitar Workshop', desc: 'The Zen Setup: action, intonation, fretwork, electronics service & mods.', href: '/leistungen/gitarrenwerkstatt/', btn: 'To the Workshop →' },
+      { badge: 'From €15 / 15 min', badgeClass: 'badge--blue', title: 'Lessons & Coaching', desc: 'One-on-one lessons, workshops & songwriting coaching with zero contract lock-in.', href: '/leistungen/unterricht/', btn: 'To Lessons →' },
+      { badge: 'Fender, Gibson, PRS & more', badgeClass: 'badge--pink', title: 'Buy & Sell', desc: 'Fair trade-in prices and hand-picked, thoroughly overhauled used guitars.', href: '/leistungen/an-und-verkauf/', btn: 'To Buy & Sell →' },
+    ],
+  },
+};
+const c = copy[lang] ?? copy.de;
+---
+
+<BaseLayout title={c.pageTitle}>
+  <section class="section section--dark">
+    <div class="container">
+      <span class="badge badge--pink">{c.badge}</span>
+      <h1 style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.75rem;">{c.title}</h1>
+      <p style="color:var(--text-muted-light);max-width:60ch;margin-top:1rem;margin-bottom:2rem;">{c.lead}</p>
+      <Image src={heroImg} alt="Gitarre in der Werkstatt" width={1160} height={360} style="width:100%;height:260px;object-fit:cover;border-radius:16px;" />
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container grid grid--2">
+      {c.cards.map((card) => (
+        <article class="card">
+          <span class={`badge ${card.badgeClass}`}>{card.badge}</span>
+          <h3>{card.title}</h3>
+          <p>{card.desc}</p>
+          <a href={`${prefix}${card.href}`} class="btn btn--primary">{card.btn}</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

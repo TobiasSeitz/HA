@@ -1,21 +1,26 @@
 ---
+import { getLangFromUrl } from '../i18n/ui';
+
 interface Props {
   src: string;
   title?: string;
 }
 
 const { src, title = 'Spotify Playlist' } = Astro.props;
+const isEn = getLangFromUrl(Astro.url) === 'en';
 ---
 
 <div class="spotify-placeholder" data-src={src} data-title={title}>
   <div class="spotify-placeholder__overlay">
-    <span class="badge badge--pink">Externe Medien · Spotify</span>
+    <span class="badge badge--pink">{isEn ? 'External Media · Spotify' : 'Externe Medien · Spotify'}</span>
     <p class="spotify-placeholder__title">{title}</p>
     <p class="spotify-placeholder__info">
-      Um die Spotify-Playlist direkt hier abzuspielen, erlaube bitte das Laden von Spotify-Inhalten.
+      {isEn
+        ? 'To play the Spotify playlist directly here, please allow loading Spotify content.'
+        : 'Um die Spotify-Playlist direkt hier abzuspielen, erlaube bitte das Laden von Spotify-Inhalten.'}
     </p>
     <button type="button" class="btn btn--primary spotify-load-btn">
-      ▶ Spotify aktivieren &amp; laden
+      {isEn ? '▶ Enable Spotify & load' : '▶ Spotify aktivieren & laden'}
     </button>
   </div>
 </div>
