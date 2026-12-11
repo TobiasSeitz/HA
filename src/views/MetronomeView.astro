@@ -1,0 +1,1322 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  lang?: 'de' | 'en';
+}
+
+const { lang = 'de' } = Astro.props;
+const isEn = lang === 'en';
+
+const copy = {
+  de: {
+    pageTitle: 'Metronom & Aussetzer-Modus | HITZEN audio Tools',
+    badge: 'Übe-Tool · Kostenlos & Werbefrei',
+    heading: 'HITZEN audio Metronom',
+    lead: 'Sample-genaues Web-Metronom mit Aussetzer-Modus für inneres Timing, Song-BPM-Suche und Gitarren-Referenztönen.',
+    searchPlaceholder: 'Song suchen für automatische BPM (z. B. Everlong)...',
+    searchBtn: 'Suchen',
+    tunerTitle: 'Referenztöne (Gitarre & 440 Hz)',
+    tunerStop: 'Ton aus',
+    gapTitle: 'Aussetzer-Modus',
+    gapDesc: 'Trainiert dein inneres Timing durch stille Takte.',
+    gapPlayBars: 'Takte Click',
+    gapMuteBars: 'Takte Stille',
+    gapBlind: 'Blind-Modus (kein Blinken in den stillen Takten)',
+    subdivLabel: 'Subdivision',
+    soundLabel: 'Click-Sound',
+    tap: 'Tap',
+    shortcuts: 'Tastatur: Leertaste = Start/Stop · T = Tap Tempo · ↑/↓ = BPM',
+    statusClick: 'CLICK',
+    statusGap: 'STILLE',
+    noResults: 'Kein Song mit BPM gefunden – probiere Tap Tempo!',
+    searching: 'Suche läuft...',
+  },
+  en: {
+    pageTitle: 'Metronome & Silent Bars Mode | HITZEN audio Tools',
+    badge: 'Practice Tool · Free & Ad-Free',
+    heading: 'HITZEN audio Metronome',
+    lead: 'Sample-accurate web metronome with silent-bar timing training, Song-to-BPM search, and guitar reference tones.',
+    searchPlaceholder: 'Search song for auto BPM (e.g. Everlong)...',
+    searchBtn: 'Search',
+    tunerTitle: 'Reference Tones (Guitar & 440 Hz)',
+    tunerStop: 'Stop tone',
+    gapTitle: 'Silent Bars Mode',
+    gapDesc: 'Trains your internal time with silent bars.',
+    gapPlayBars: 'Click Bars',
+    gapMuteBars: 'Silent Bars',
+    gapBlind: 'Blind mode (no visual flash during silent bars)',
+    subdivLabel: 'Subdivision',
+    soundLabel: 'Click Sound',
+    tap: 'Tap',
+    shortcuts: 'Shortcuts: Space = Start/Stop · T = Tap Tempo · ↑/↓ = BPM',
+    statusClick: 'CLICK',
+    statusGap: 'SILENT',
+    noResults: 'No song with BPM found – try Tap Tempo!',
+    searching: 'Searching...',
+  },
+};
+
+const c = copy[lang] ?? copy.de;
+---
+
+<BaseLayout title={c.pageTitle}>
+  <section class="section section--dark metro-page">
+    <div class="container">
+      <div class="metro-header">
+        <span class="badge badge--pink">{c.badge}</span>
+        <h1>{c.heading}</h1>
+        <p>{c.lead}</p>
+      </div>
+
+      <div
+        class="metro-device"
+        id="metro-app"
+        data-status-click={c.statusClick}
+        data-status-gap={c.statusGap}
+        data-no-results={c.noResults}
+        data-searching={c.searching}
+      >
+        <!-- Top Bar -->
+        <div class="metro-topbar">
+          <div class="metro-topbar__left">
+            <select id="sound-select" class="metro-select" aria-label={c.soundLabel}>
+              <option value="soft" selected>Soft Beep</option>
+              <option value="woodblock">Woodblock</option>
+              <option value="digital">Digital</option>
+              <option value="stick">Stick / Rim</option>
+            </select>
+          </div>
+          <span class="metro-brand">METRONOME</span>
+          <div class="metro-topbar__right">
+            <button
+              type="button"
+              id="tuner-toggle"
+              class="icon-btn"
+              title={c.tunerTitle}
+              aria-label={c.tunerTitle}
+              aria-expanded="false"
+            >
+              <!-- Stimmgabel Icon -->
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 3v7a3 3 0 0 0 6 0V3" />
+                <path d="M12 13v8" />
+                <path d="M9 21h6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Song-to-BPM Search -->
+        <div class="song-search">
+          <form id="song-search-form" class="song-search__form" autocomplete="off">
+            <input
+              type="text"
+              id="song-search-input"
+              placeholder={c.searchPlaceholder}
+              aria-label={c.searchPlaceholder}
+            />
+            <button type="submit" class="song-search__btn">{c.searchBtn}</button>
+          </form>
+          <div id="song-active-pill" class="song-active" hidden></div>
+          <div id="song-results" class="song-results" hidden></div>
+        </div>
+
+        <!-- Reference Tone Panel (Tuner / Tuning Fork) -->
+        <div id="tuner-panel" class="tuner-panel" hidden>
+          <div class="tuner-panel__head">
+            <span>{c.tunerTitle}</span>
+            <button type="button" id="tuner-stop" class="tuner-stop-btn">{c.tunerStop}</button>
+          </div>
+          <div class="tuner-notes">
+            <button type="button" class="note-btn" data-freq="82.41">E2</button>
+            <button type="button" class="note-btn" data-freq="110.00">A2</button>
+            <button type="button" class="note-btn" data-freq="146.83">D3</button>
+            <button type="button" class="note-btn" data-freq="196.00">G3</button>
+            <button type="button" class="note-btn" data-freq="246.94">B3</button>
+            <button type="button" class="note-btn" data-freq="329.63">E4</button>
+            <button type="button" class="note-btn note-btn--a4" data-freq="440.00">A 440</button>
+          </div>
+        </div>
+
+        <!-- Beat Accent Bars (macOS Metronome Style) -->
+        <div class="beat-bars" id="beat-bars" aria-label="Beat Accents"></div>
+
+        <!-- Gap Status Badge -->
+        <div class="gap-status-row">
+          <span id="gap-indicator" class="gap-indicator" hidden>CLICK · 1 / 3</span>
+        </div>
+
+        <!-- BPM Display + Minus/Plus -->
+        <div class="bpm-row">
+          <button type="button" id="bpm-minus" class="bpm-step" aria-label="BPM -1">−</button>
+          <div class="bpm-display-wrap">
+            <input
+              type="number"
+              id="bpm-input"
+              class="bpm-input"
+              min="30"
+              max="260"
+              value="120"
+              aria-label="BPM"
+            />
+            <span class="bpm-unit">BPM</span>
+          </div>
+          <button type="button" id="bpm-plus" class="bpm-step" aria-label="BPM +1">+</button>
+        </div>
+
+        <!-- Circular Tempo Dial + Central Play/Pause Button -->
+        <div class="dial-wrap" id="dial-wrap">
+          <svg class="dial-svg" viewBox="0 0 260 260" aria-hidden="true">
+            <!-- Background Arc (from 135 deg to 405 deg = 270 deg sweep) -->
+            <path
+              id="dial-track"
+              d="M 55.75 204.25 A 105 105 0 1 1 204.25 204.25"
+              fill="none"
+              stroke="rgba(245, 244, 240, 0.1)"
+              stroke-width="14"
+              stroke-linecap="round"
+            />
+            <!-- Active Arc -->
+            <path
+              id="dial-progress"
+              d="M 55.75 204.25 A 105 105 0 1 1 204.25 204.25"
+              fill="none"
+              stroke="#354dc9"
+              stroke-width="14"
+              stroke-linecap="round"
+            />
+            <!-- Dial Labels -->
+            <text x="68" y="198" class="dial-label">50</text>
+            <text x="52" y="116" class="dial-label">100</text>
+            <text x="130" y="54" class="dial-label" text-anchor="middle">150</text>
+            <text x="208" y="116" class="dial-label" text-anchor="end">200</text>
+            <text x="192" y="198" class="dial-label" text-anchor="end">250</text>
+            <!-- Knob -->
+            <circle id="dial-knob" cx="130" cy="25" r="13" fill="#ffc3cf" stroke="#0f1012" stroke-width="3" />
+          </svg>
+
+          <button type="button" id="play-btn" class="play-btn" aria-label="Play / Pause">
+            <svg id="icon-play" viewBox="0 0 24 24" width="38" height="38" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <svg id="icon-pause" viewBox="0 0 24 24" width="38" height="38" fill="currentColor" aria-hidden="true" hidden>
+              <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Bottom Controls: Time Signature, Subdivision, Tap -->
+        <div class="metro-controls">
+          <select id="timesig-select" class="metro-pill-select" aria-label="Time Signature">
+            <option value="2">2/4</option>
+            <option value="3">3/4</option>
+            <option value="4" selected>4/4</option>
+            <option value="5">5/4</option>
+            <option value="6">6/8</option>
+            <option value="7">7/8</option>
+          </select>
+
+          <select id="subdiv-select" class="metro-pill-select" aria-label={c.subdivLabel}>
+            <option value="1" selected>♩ 1/4</option>
+            <option value="2">♫ 1/8</option>
+            <option value="3">³ Triolen</option>
+            <option value="4">♬ 1/16</option>
+          </select>
+
+          <button type="button" id="tap-btn" class="metro-pill-btn">{c.tap}</button>
+        </div>
+
+        <!-- GapClick Module (Benny Greb Style) -->
+        <div class="gap-module">
+          <div class="gap-module__head">
+            <div>
+              <strong>{c.gapTitle}</strong>
+              <span>{c.gapDesc}</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="gap-toggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="gap-module__controls" id="gap-controls">
+            <div class="gap-field">
+              <label for="gap-play-bars">{c.gapPlayBars}</label>
+              <input type="number" id="gap-play-bars" min="1" max="16" value="3" />
+            </div>
+            <div class="gap-field">
+              <label for="gap-mute-bars">{c.gapMuteBars}</label>
+              <input type="number" id="gap-mute-bars" min="1" max="8" value="1" />
+            </div>
+          </div>
+          <label class="gap-blind-check">
+            <input type="checkbox" id="gap-blind-toggle" />
+            <span>{c.gapBlind}</span>
+          </label>
+        </div>
+      </div>
+
+      <p class="metro-shortcuts">{c.shortcuts}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // --- Local Fallback Songs (Offline-Fallback) ---
+  const FALLBACK_SONGS = [
+    { title: 'Self Esteem', artist: 'The Offspring', bpm: 104, timeSig: 4, cover: null },
+    { title: 'Everlong', artist: 'Foo Fighters', bpm: 158, timeSig: 4, cover: null },
+    { title: 'Smells Like Teen Spirit', artist: 'Nirvana', bpm: 117, timeSig: 4 },
+    { title: 'Wonderwall', artist: 'Oasis', bpm: 87, timeSig: 4 },
+    { title: 'Enter Sandman', artist: 'Metallica', bpm: 123, timeSig: 4 },
+    { title: 'Nothing Else Matters', artist: 'Metallica', bpm: 46, timeSig: 6 },
+    { title: 'Back in Black', artist: 'AC/DC', bpm: 94, timeSig: 4 },
+    { title: 'Highway to Hell', artist: 'AC/DC', bpm: 116, timeSig: 4 },
+    { title: 'Sweet Child O’ Mine', artist: 'Guns N’ Roses', bpm: 125, timeSig: 4 },
+    { title: 'Seven Nation Army', artist: 'The White Stripes', bpm: 124, timeSig: 4 },
+    { title: 'Californication', artist: 'Red Hot Chili Peppers', bpm: 96, timeSig: 4 },
+    { title: 'Under the Bridge', artist: 'Red Hot Chili Peppers', bpm: 84, timeSig: 4 },
+    { title: 'Smoke on the Water', artist: 'Deep Purple', bpm: 112, timeSig: 4 },
+    { title: 'Zombie', artist: 'The Cranberries', bpm: 84, timeSig: 4 },
+    { title: 'Creep', artist: 'Radiohead', bpm: 92, timeSig: 4 },
+    { title: 'Hotel California', artist: 'Eagles', bpm: 74, timeSig: 4 },
+    { title: 'Master of Puppets', artist: 'Metallica', bpm: 212, timeSig: 4 },
+    { title: 'Basket Case', artist: 'Green Day', bpm: 170, timeSig: 4 },
+    { title: 'American Idiot', artist: 'Green Day', bpm: 186, timeSig: 4 },
+    { title: 'Schrei nach Liebe', artist: 'Die Ärzte', bpm: 176, timeSig: 4 },
+    { title: 'Westerland', artist: 'Die Ärzte', bpm: 168, timeSig: 4 },
+    { title: 'Always Smiling', artist: 'Samy Braysel', bpm: 162, timeSig: 4 },
+    { title: 'Come As You Are', artist: 'Nirvana', bpm: 120, timeSig: 4 },
+    { title: 'Take Five', artist: 'Dave Brubeck', bpm: 174, timeSig: 5 },
+    { title: 'Money', artist: 'Pink Floyd', bpm: 124, timeSig: 7 },
+    { title: 'Wish You Were Here', artist: 'Pink Floyd', bpm: 60, timeSig: 4 },
+  ];
+
+  const app = document.getElementById('metro-app');
+  const beatBarsEl = document.getElementById('beat-bars');
+  const bpmInput = document.getElementById('bpm-input') as HTMLInputElement;
+  const bpmMinus = document.getElementById('bpm-minus');
+  const bpmPlus = document.getElementById('bpm-plus');
+  const playBtn = document.getElementById('play-btn');
+  const iconPlay = document.getElementById('icon-play');
+  const iconPause = document.getElementById('icon-pause');
+  const timesigSelect = document.getElementById('timesig-select') as HTMLSelectElement;
+  const subdivSelect = document.getElementById('subdiv-select') as HTMLSelectElement;
+  const soundSelect = document.getElementById('sound-select') as HTMLSelectElement;
+  const tapBtn = document.getElementById('tap-btn');
+  const gapToggle = document.getElementById('gap-toggle') as HTMLInputElement;
+  const gapPlayBarsInput = document.getElementById('gap-play-bars') as HTMLInputElement;
+  const gapMuteBarsInput = document.getElementById('gap-mute-bars') as HTMLInputElement;
+  const gapBlindToggle = document.getElementById('gap-blind-toggle') as HTMLInputElement;
+  const gapIndicator = document.getElementById('gap-indicator');
+  const dialWrap = document.getElementById('dial-wrap');
+  const dialKnob = document.getElementById('dial-knob');
+  const dialProgress = document.getElementById('dial-progress') as SVGPathElement | null;
+
+  // State
+  let bpm = 120;
+  let beatsPerBar = 4;
+  let subdivision = 1;
+  let soundType = 'soft';
+  let beatLevels: number[] = [3, 3, 3, 3]; // 3=Accent (100%), 2=Normal, 1=Soft, 0=Mute
+  let isPlaying = false;
+
+  // Web Audio Lookahead Scheduler
+  let audioCtx: AudioContext | null = null;
+  let timerId: number | null = null;
+  let nextNoteTime = 0;
+  let currentSubBeat = 0; // 0 .. beatsPerBar * subdivision - 1
+  let currentBarInCycle = 0;
+  let wakeLock: any = null;
+
+  function ensureAudioCtx() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || (window as any).webkitAudioContext;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    return audioCtx;
+  }
+
+  // --- Synthesized Click Sounds (0 KB external assets) ---
+  function playClick(time: number, level: number, isSubdivision: boolean) {
+    if (!audioCtx || level === 0) return;
+
+    const gain = audioCtx.createGain();
+    const vol = isSubdivision ? 0.22 : level === 3 ? 0.95 : level === 2 ? 0.6 : 0.28;
+    gain.connect(audioCtx.destination);
+
+    const osc = audioCtx.createOscillator();
+    if (soundType === 'woodblock') {
+      osc.type = 'triangle';
+      const baseFreq = isSubdivision ? 1400 : level === 3 ? 1150 : 820;
+      osc.frequency.setValueAtTime(baseFreq, time);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.65, time + 0.035);
+      gain.gain.setValueAtTime(vol, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.045);
+      osc.connect(gain);
+      osc.start(time);
+      osc.stop(time + 0.05);
+    } else if (soundType === 'digital') {
+      osc.type = 'sine';
+      const freq = isSubdivision ? 1800 : level === 3 ? 1600 : 1000;
+      osc.frequency.setValueAtTime(freq, time);
+      gain.gain.setValueAtTime(vol, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.03);
+      osc.connect(gain);
+      osc.start(time);
+      osc.stop(time + 0.035);
+    } else if (soundType === 'stick') {
+      osc.type = 'square';
+      const freq = isSubdivision ? 2200 : level === 3 ? 1900 : 1350;
+      osc.frequency.setValueAtTime(freq, time);
+      osc.frequency.exponentialRampToValueAtTime(400, time + 0.02);
+      gain.gain.setValueAtTime(vol * 0.6, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.025);
+      osc.connect(gain);
+      osc.start(time);
+      osc.stop(time + 0.03);
+    } else {
+      osc.type = 'sine';
+      const freq = isSubdivision ? 660 : level === 3 ? 880 : 587;
+      osc.frequency.setValueAtTime(freq, time);
+      gain.gain.setValueAtTime(vol * 0.7, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.07);
+      osc.connect(gain);
+      osc.start(time);
+      osc.stop(time + 0.075);
+    }
+  }
+
+  function isGapBar(): boolean {
+    if (!gapToggle?.checked) return false;
+    const playBars = Math.max(1, parseInt(gapPlayBarsInput?.value || '3', 10));
+    const muteBars = Math.max(1, parseInt(gapMuteBarsInput?.value || '1', 10));
+    const cycle = playBars + muteBars;
+    return (currentBarInCycle % cycle) >= playBars;
+  }
+
+  function updateGapBadge(inGap: boolean) {
+    if (!gapIndicator) return;
+    if (!gapToggle?.checked || !isPlaying) {
+      gapIndicator.hidden = true;
+      return;
+    }
+    const playBars = Math.max(1, parseInt(gapPlayBarsInput?.value || '3', 10));
+    const muteBars = Math.max(1, parseInt(gapMuteBarsInput?.value || '1', 10));
+    const cycle = playBars + muteBars;
+    const pos = currentBarInCycle % cycle;
+    gapIndicator.hidden = false;
+    if (inGap) {
+      gapIndicator.textContent = `${app?.dataset.statusGap || 'GAP'} · ${pos - playBars + 1} / ${muteBars}`;
+      gapIndicator.classList.add('is-gap');
+    } else {
+      gapIndicator.textContent = `${app?.dataset.statusClick || 'CLICK'} · ${pos + 1} / ${playBars}`;
+      gapIndicator.classList.remove('is-gap');
+    }
+  }
+
+  function scheduleNote(subIndex: number, time: number) {
+    const isMainBeat = subIndex % subdivision === 0;
+    const beatIdx = Math.floor(subIndex / subdivision);
+    const inGap = isGapBar();
+
+    if (!inGap) {
+      const level = beatLevels[beatIdx] ?? 2;
+      if (isMainBeat) {
+        playClick(time, level, false);
+      } else if (level > 0) {
+        playClick(time, 1, true);
+      }
+    }
+
+    // Visual sync
+    const delayMs = Math.max(0, (time - (audioCtx?.currentTime || 0)) * 1000);
+    window.setTimeout(() => {
+      if (!isPlaying) return;
+      updateGapBadge(inGap);
+      if (isMainBeat) {
+        const blind = inGap && gapBlindToggle?.checked;
+        highlightBeat(blind ? -1 : beatIdx, inGap);
+      }
+    }, delayMs);
+  }
+
+  function advanceNote() {
+    const secondsPerBeat = 60.0 / bpm;
+    nextNoteTime += secondsPerBeat / subdivision;
+    currentSubBeat++;
+    if (currentSubBeat >= beatsPerBar * subdivision) {
+      currentSubBeat = 0;
+      currentBarInCycle++;
+    }
+  }
+
+  function scheduler() {
+    if (!audioCtx) return;
+    while (nextNoteTime < audioCtx.currentTime + 0.1) {
+      scheduleNote(currentSubBeat, nextNoteTime);
+      advanceNote();
+    }
+    timerId = window.setTimeout(scheduler, 25);
+  }
+
+  async function togglePlay() {
+    if (isPlaying) {
+      isPlaying = false;
+      if (timerId !== null) clearTimeout(timerId);
+      timerId = null;
+      iconPlay?.removeAttribute('hidden');
+      iconPause?.setAttribute('hidden', '');
+      playBtn?.classList.remove('is-playing');
+      highlightBeat(-1, false);
+      if (gapIndicator) gapIndicator.hidden = true;
+      try { await wakeLock?.release(); wakeLock = null; } catch {}
+    } else {
+      const ctx = ensureAudioCtx();
+      isPlaying = true;
+      currentSubBeat = 0;
+      currentBarInCycle = 0;
+      nextNoteTime = ctx.currentTime + 0.04;
+      iconPlay?.setAttribute('hidden', '');
+      iconPause?.removeAttribute('hidden');
+      playBtn?.classList.add('is-playing');
+      scheduler();
+      try {
+        if ('wakeLock' in navigator) {
+          wakeLock = await (navigator as any).wakeLock.request('screen');
+        }
+      } catch {}
+    }
+  }
+
+  // --- Beat Accent Bars Rendering ---
+  function renderBeatBars() {
+    if (!beatBarsEl) return;
+    beatBarsEl.innerHTML = '';
+    for (let i = 0; i < beatsPerBar; i++) {
+      const level = beatLevels[i] ?? 3;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `beat-col level-${level}`;
+      btn.dataset.index = String(i);
+      btn.setAttribute('aria-label', `Beat ${i + 1}`);
+      btn.innerHTML = `
+        <span class="seg seg-3"></span>
+        <span class="seg seg-2"></span>
+        <span class="seg seg-1"></span>
+      `;
+      btn.addEventListener('click', () => {
+        beatLevels[i] = (beatLevels[i] + 1) % 4;
+        renderBeatBars();
+      });
+      beatBarsEl.appendChild(btn);
+    }
+  }
+
+  function highlightBeat(activeIdx: number, inGap: boolean) {
+    if (!beatBarsEl) return;
+    beatBarsEl.querySelectorAll('.beat-col').forEach((el, idx) => {
+      el.classList.toggle('is-active', idx === activeIdx && !inGap);
+      el.classList.toggle('is-gap-active', idx === activeIdx && inGap);
+    });
+  }
+
+  // --- BPM & Circular Dial ---
+  const MIN_BPM = 30;
+  const MAX_BPM = 260;
+
+  function setBpm(val: number) {
+    bpm = Math.min(MAX_BPM, Math.max(MIN_BPM, Math.round(val)));
+    if (bpmInput) bpmInput.value = String(bpm);
+    updateDialVisual();
+  }
+
+  function updateDialVisual() {
+    const ratio = (bpm - MIN_BPM) / (MAX_BPM - MIN_BPM);
+    const angleDeg = 135 + ratio * 270;
+    const rad = (angleDeg * Math.PI) / 180;
+    const cx = 130 + 105 * Math.cos(rad);
+    const cy = 130 + 105 * Math.sin(rad);
+    dialKnob?.setAttribute('cx', cx.toFixed(1));
+    dialKnob?.setAttribute('cy', cy.toFixed(1));
+
+    if (dialProgress) {
+      const totalLen = dialProgress.getTotalLength();
+      dialProgress.style.strokeDasharray = `${totalLen}`;
+      dialProgress.style.strokeDashoffset = `${totalLen * (1 - ratio)}`;
+    }
+  }
+
+  // Dial Drag Interaction
+  let draggingDial = false;
+  function updateFromPointer(e: PointerEvent) {
+    if (!dialWrap) return;
+    const rect = dialWrap.getBoundingClientRect();
+    const x = e.clientX - (rect.left + rect.width / 2);
+    const y = e.clientY - (rect.top + rect.height / 2);
+    let deg = (Math.atan2(y, x) * 180) / Math.PI;
+    if (deg < 0) deg += 360;
+    // Map 135..405 deg
+    let rel = deg - 135;
+    if (rel < 0) rel += 360;
+    if (rel > 270) {
+      rel = rel > 315 ? 0 : 270;
+    }
+    const ratio = rel / 270;
+    setBpm(MIN_BPM + ratio * (MAX_BPM - MIN_BPM));
+  }
+
+  dialWrap?.addEventListener('pointerdown', (e) => {
+    if ((e.target as Element)?.closest('#play-btn')) return;
+    draggingDial = true;
+    dialWrap.setPointerCapture(e.pointerId);
+    updateFromPointer(e);
+  });
+  dialWrap?.addEventListener('pointermove', (e) => {
+    if (draggingDial) updateFromPointer(e);
+  });
+  dialWrap?.addEventListener('pointerup', () => { draggingDial = false; });
+
+  // --- Controls ---
+  playBtn?.addEventListener('click', togglePlay);
+  bpmMinus?.addEventListener('click', (e) => setBpm(bpm - (e.shiftKey ? 5 : 1)));
+  bpmPlus?.addEventListener('click', (e) => setBpm(bpm + (e.shiftKey ? 5 : 1)));
+  bpmInput?.addEventListener('change', () => setBpm(parseInt(bpmInput.value || '120', 10)));
+
+  timesigSelect?.addEventListener('change', () => {
+    beatsPerBar = parseInt(timesigSelect.value, 10);
+    beatLevels = Array.from({ length: beatsPerBar }, () => 3);
+    currentSubBeat = 0;
+    renderBeatBars();
+  });
+
+  subdivSelect?.addEventListener('change', () => {
+    subdivision = parseInt(subdivSelect.value, 10);
+    currentSubBeat = 0;
+  });
+
+  soundSelect?.addEventListener('change', () => {
+    soundType = soundSelect.value;
+  });
+
+  // --- Tap Tempo ---
+  let tapTimes: number[] = [];
+  function handleTap() {
+    const now = performance.now();
+    if (tapTimes.length > 0 && now - tapTimes[tapTimes.length - 1] > 2200) {
+      tapTimes = [];
+    }
+    tapTimes.push(now);
+    if (tapTimes.length > 6) tapTimes.shift();
+    if (tapTimes.length >= 2) {
+      let sum = 0;
+      for (let i = 1; i < tapTimes.length; i++) sum += tapTimes[i] - tapTimes[i - 1];
+      const avgMs = sum / (tapTimes.length - 1);
+      setBpm(60000 / avgMs);
+    }
+    tapBtn?.classList.add('is-tapped');
+    setTimeout(() => tapBtn?.classList.remove('is-tapped'), 120);
+  }
+  tapBtn?.addEventListener('click', handleTap);
+
+  // Keyboard shortcuts
+  window.addEventListener('keydown', (e) => {
+    const tag = (e.target as HTMLElement)?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+    else if (e.key === 't' || e.key === 'T') { handleTap(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setBpm(bpm + (e.shiftKey ? 5 : 1)); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); setBpm(bpm - (e.shiftKey ? 5 : 1)); }
+  });
+
+  // --- Reference Tone Generator (Tuning Fork) ---
+  const tunerToggle = document.getElementById('tuner-toggle');
+  const tunerPanel = document.getElementById('tuner-panel');
+  const tunerStopBtn = document.getElementById('tuner-stop');
+  let toneOsc: OscillatorNode | null = null;
+  let toneGain: GainNode | null = null;
+  let activeFreq: number | null = null;
+
+  function stopTone() {
+    if (toneGain && audioCtx) {
+      toneGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.08);
+      toneOsc?.stop(audioCtx.currentTime + 0.09);
+    }
+    toneOsc = null;
+    toneGain = null;
+    activeFreq = null;
+    document.querySelectorAll('.note-btn').forEach((b) => b.classList.remove('is-active'));
+  }
+
+  function playTone(freq: number, btn: Element) {
+    if (activeFreq === freq) { stopTone(); return; }
+    stopTone();
+    const ctx = ensureAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+    gain.gain.setValueAtTime(0.001, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + 0.05);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    toneOsc = osc;
+    toneGain = gain;
+    activeFreq = freq;
+    btn.classList.add('is-active');
+  }
+
+  tunerToggle?.addEventListener('click', () => {
+    if (!tunerPanel) return;
+    const show = tunerPanel.hidden;
+    tunerPanel.hidden = !show;
+    tunerToggle.setAttribute('aria-expanded', String(show));
+    if (!show) stopTone();
+  });
+  tunerStopBtn?.addEventListener('click', stopTone);
+  document.querySelectorAll('.note-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const freq = parseFloat(btn.getAttribute('data-freq') || '440');
+      playTone(freq, btn);
+    });
+  });
+
+  // --- Song-to-BPM Autocomplete & Search (PHP Proxy / Dev Middleware) ---
+  const searchForm = document.getElementById('song-search-form');
+  const searchInput = document.getElementById('song-search-input') as HTMLInputElement;
+  const resultsEl = document.getElementById('song-results');
+  const activePillEl = document.getElementById('song-active-pill');
+  let searchDebounce: number | null = null;
+  let searchController: AbortController | null = null;
+
+  async function searchSongs(query: string) {
+    const trimmed = query.trim();
+    if (!resultsEl) return;
+    if (trimmed.length < 2) {
+      resultsEl.hidden = true;
+      return;
+    }
+
+    searchController?.abort();
+    searchController = new AbortController();
+
+    resultsEl.hidden = false;
+    resultsEl.innerHTML = `<div class="song-msg">${app?.dataset.searching || 'Suche...'}</div>`;
+
+    let results: Array<{ title: string; artist: string; bpm: number; timeSig?: number | null; cover?: string | null }> = [];
+    try {
+      const res = await fetch(`/api/bpm.php?q=${encodeURIComponent(trimmed)}`, {
+        signal: searchController.signal,
+      });
+      const ct = res.headers.get('content-type') || '';
+      if (res.ok && ct.includes('application/json')) {
+        const data = await res.json();
+        if (Array.isArray(data.results)) results = data.results;
+      }
+    } catch (err: any) {
+      if (err?.name === 'AbortError') return;
+    }
+
+    if (results.length === 0) {
+      const q = trimmed.toLowerCase();
+      results = FALLBACK_SONGS.filter(
+        (s) => s.title.toLowerCase().includes(q) || s.artist.toLowerCase().includes(q)
+      );
+    }
+
+    if (results.length === 0) {
+      resultsEl.innerHTML = `<div class="song-msg">${app?.dataset.noResults || 'Keine Treffer.'}</div>`;
+      return;
+    }
+
+    resultsEl.innerHTML = '';
+    results.forEach((item) => {
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'song-item';
+      const coverHtml = item.cover
+        ? `<img src="${item.cover}" alt="" class="song-item__cover" width="38" height="38" loading="lazy" />`
+        : `<span class="song-item__cover song-item__cover--fallback">♪</span>`;
+      row.innerHTML = `
+        <span class="song-item__left">
+          ${coverHtml}
+          <span class="song-item__info">
+            <strong>${item.title}</strong>
+            <small>${item.artist}</small>
+          </span>
+        </span>
+        <span class="song-item__bpm">${item.bpm} BPM</span>
+      `;
+      row.addEventListener('click', () => {
+        setBpm(item.bpm);
+        if (item.timeSig && [2, 3, 4, 5, 6, 7].includes(Number(item.timeSig))) {
+          beatsPerBar = Number(item.timeSig);
+          if (timesigSelect) timesigSelect.value = String(beatsPerBar);
+          beatLevels = Array.from({ length: beatsPerBar }, () => 3);
+          renderBeatBars();
+        }
+        if (activePillEl) {
+          activePillEl.hidden = false;
+          const thumb = item.cover
+            ? `<img src="${item.cover}" alt="" class="song-active__cover" width="28" height="28" />`
+            : '';
+          activePillEl.innerHTML = `${thumb}<span><strong>${item.title}</strong> · ${item.artist} (${item.bpm} BPM)</span>`;
+        }
+        searchInput.value = `${item.title} – ${item.artist}`;
+        resultsEl.hidden = true;
+      });
+      resultsEl.appendChild(row);
+    });
+  }
+
+  searchInput?.addEventListener('input', () => {
+    if (searchDebounce !== null) clearTimeout(searchDebounce);
+    const val = searchInput.value.trim();
+    if (val.length < 3) {
+      if (resultsEl) resultsEl.hidden = true;
+      return;
+    }
+    searchDebounce = window.setTimeout(() => searchSongs(val), 350);
+  });
+
+  searchForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (searchDebounce !== null) clearTimeout(searchDebounce);
+    searchSongs(searchInput.value);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element)?.closest('.song-search') && resultsEl) {
+      resultsEl.hidden = true;
+    }
+  });
+  searchInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && resultsEl) resultsEl.hidden = true;
+  });
+
+  // Init
+  renderBeatBars();
+  updateDialVisual();
+</script>
+
+<style>
+  .metro-page {
+    min-height: calc(100vh - 140px);
+    padding: 3.5rem 0 5rem;
+  }
+  .metro-header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 2.5rem;
+  }
+  .metro-header h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-top: 0.75rem;
+  }
+  .metro-header p {
+    color: var(--text-muted-light);
+    margin-top: 0.75rem;
+  }
+  .metro-device {
+    max-width: 470px;
+    margin: 0 auto;
+    background: rgba(20, 21, 26, 0.92);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 195, 207, 0.22);
+    border-radius: 26px;
+    padding: 1.5rem;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(53, 77, 201, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .metro-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border-dark);
+  }
+  .metro-brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    font-size: 0.82rem;
+    color: var(--text-muted-light);
+  }
+  .metro-select {
+    background: #1c1e26;
+    color: var(--text-light);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-pill);
+    padding: 0.3rem 0.7rem;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border-dark);
+    background: #1c1e26;
+    color: var(--text-light);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .icon-btn:hover, .icon-btn[aria-expanded="true"] {
+    border-color: var(--accent-pink);
+    color: var(--accent-pink);
+  }
+
+  /* Song Search */
+  .song-search { position: relative; }
+  .song-search__form {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .song-search__form input {
+    flex: 1;
+    background: #1b1d24;
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-pill);
+    padding: 0.55rem 1rem;
+    color: var(--text-light);
+    font-size: 0.86rem;
+  }
+  .song-search__form input:focus {
+    outline: none;
+    border-color: var(--accent-pink);
+  }
+  .song-search__btn {
+    background: var(--accent-blue);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-pill);
+    padding: 0.55rem 1rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .song-active {
+    margin-top: 0.65rem;
+    padding: 0.45rem 0.75rem;
+    background: rgba(255, 195, 207, 0.1);
+    border: 1px solid rgba(255, 195, 207, 0.28);
+    border-radius: 12px;
+    font-size: 0.8rem;
+    color: var(--accent-pink);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .song-active[hidden] { display: none; }
+  :global(.song-active__cover) {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .song-results {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 0.35rem);
+    z-index: 30;
+    background: #1b1d25;
+    border: 1px solid rgba(255, 195, 207, 0.3);
+    border-radius: 12px;
+    max-height: 260px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  }
+  .song-results[hidden] { display: none; }
+  .song-msg {
+    padding: 0.75rem 1rem;
+    font-size: 0.82rem;
+    color: var(--text-muted-light);
+  }
+  :global(.song-item) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 0.85rem;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-dark);
+    color: var(--text-light);
+    text-align: left;
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+  :global(.song-item__left) {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+  :global(.song-item__cover) {
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  :global(.song-item__cover--fallback) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #252836;
+    color: var(--accent-pink);
+    font-weight: 700;
+  }
+  :global(.song-item__info) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  :global(.song-item__info strong) {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  :global(.song-item__info small) {
+    font-size: 0.75rem;
+    color: var(--text-muted-light);
+  }
+  :global(.song-item:hover) {
+    background: rgba(255, 195, 207, 0.12);
+  }
+  :global(.song-item__bpm) {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    color: var(--accent-pink);
+    white-space: nowrap;
+  }
+
+  /* Tuner Panel */
+  .tuner-panel {
+    background: #1b1d25;
+    border: 1px solid var(--border-dark);
+    border-radius: 14px;
+    padding: 0.9rem;
+  }
+  .tuner-panel__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--text-muted-light);
+    margin-bottom: 0.65rem;
+  }
+  .tuner-stop-btn {
+    background: transparent;
+    border: 1px solid var(--border-dark);
+    color: var(--accent-pink);
+    border-radius: var(--radius-pill);
+    padding: 0.2rem 0.6rem;
+    font-size: 0.74rem;
+    cursor: pointer;
+  }
+  .tuner-notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    justify-content: center;
+  }
+  .note-btn {
+    background: #121318;
+    border: 1px solid var(--border-dark);
+    color: var(--text-light);
+    border-radius: 8px;
+    padding: 0.45rem 0.7rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .note-btn.is-active {
+    background: var(--accent-pink);
+    color: var(--text-dark);
+    border-color: var(--accent-pink);
+  }
+  .note-btn--a4 {
+    border-color: rgba(53, 77, 201, 0.6);
+  }
+
+  /* Beat Bars */
+  .beat-bars {
+    display: flex;
+    justify-content: center;
+    gap: 0.85rem;
+    padding: 0.5rem 0;
+  }
+  :global(.beat-col) {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 44px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.08s ease;
+  }
+  :global(.beat-col .seg) {
+    height: 15px;
+    border-radius: 4px;
+    border: 1.5px solid rgba(245, 244, 240, 0.22);
+    background: transparent;
+    transition: background-color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease;
+  }
+  :global(.beat-col.level-1 .seg-1) { background: rgba(245, 244, 240, 0.35); border-color: transparent; }
+  :global(.beat-col.level-2 .seg-1),
+  :global(.beat-col.level-2 .seg-2) { background: var(--accent-blue); border-color: transparent; }
+  :global(.beat-col.level-3 .seg-1),
+  :global(.beat-col.level-3 .seg-2),
+  :global(.beat-col.level-3 .seg-3) { background: var(--accent-pink); border-color: transparent; }
+
+  :global(.beat-col.is-active) {
+    transform: scale(1.1);
+  }
+  :global(.beat-col.is-active .seg) {
+    box-shadow: 0 0 14px rgba(255, 195, 207, 0.65);
+  }
+  :global(.beat-col.is-gap-active .seg) {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 10px rgba(53, 77, 201, 0.55);
+  }
+
+  .gap-status-row {
+    min-height: 24px;
+    text-align: center;
+  }
+  .gap-indicator {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background: rgba(53, 77, 201, 0.25);
+    color: var(--text-light);
+  }
+  .gap-indicator.is-gap {
+    background: rgba(255, 195, 207, 0.22);
+    color: var(--accent-pink);
+  }
+
+  /* BPM Row */
+  .bpm-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+  .bpm-step {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border-dark);
+    background: #1c1e26;
+    color: var(--text-light);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .bpm-step:hover {
+    border-color: var(--accent-pink);
+    color: var(--accent-pink);
+  }
+  .bpm-display-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .bpm-input {
+    width: 115px;
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 3.1rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1;
+    -moz-appearance: textfield;
+  }
+  .bpm-input::-webkit-inner-spin-button,
+  .bpm-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+  }
+  .bpm-unit {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: var(--text-muted-light);
+    margin-top: 0.2rem;
+  }
+
+  /* Circular Dial */
+  .dial-wrap {
+    position: relative;
+    width: 240px;
+    height: 240px;
+    margin: 0 auto;
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+  }
+  .dial-svg {
+    width: 100%;
+    height: 100%;
+  }
+  .dial-label {
+    fill: var(--text-muted-light);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    border: none;
+    background: var(--accent-pink);
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255, 195, 207, 0.35);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+  .play-btn:hover {
+    transform: translate(-50%, -50%) scale(1.04);
+    background: #ffb0c0;
+  }
+  .play-btn.is-playing {
+    background: var(--accent-blue);
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(53, 77, 201, 0.45);
+  }
+
+  /* Bottom Controls */
+  .metro-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.65rem;
+  }
+  .metro-pill-select, .metro-pill-btn {
+    background: #1c1e26;
+    border: 1px solid var(--border-dark);
+    color: var(--text-light);
+    border-radius: var(--radius-pill);
+    padding: 0.6rem 0.8rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-align: center;
+    cursor: pointer;
+  }
+  .metro-pill-btn:hover, .metro-pill-btn.is-tapped {
+    border-color: var(--accent-pink);
+    background: rgba(255, 195, 207, 0.18);
+    color: var(--accent-pink);
+  }
+
+  /* GapClick Module */
+  .gap-module {
+    background: #191b22;
+    border: 1px solid var(--border-dark);
+    border-radius: 16px;
+    padding: 1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  .gap-module__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .gap-module__head strong {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.95rem;
+  }
+  .gap-module__head span {
+    font-size: 0.78rem;
+    color: var(--text-muted-light);
+  }
+  .gap-module__controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .gap-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .gap-field label {
+    font-size: 0.75rem;
+    color: var(--text-muted-light);
+  }
+  .gap-field input {
+    background: #121318;
+    border: 1px solid var(--border-dark);
+    border-radius: 8px;
+    color: var(--text-light);
+    padding: 0.45rem 0.65rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .gap-blind-check {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-muted-light);
+    cursor: pointer;
+  }
+
+  /* Toggle Switch */
+  .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer; inset: 0;
+    background: #2b2e3a; border-radius: 24px; transition: 0.2s;
+  }
+  .slider::before {
+    content: ""; position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px;
+    background: #fff; border-radius: 50%; transition: 0.2s;
+  }
+  .switch input:checked + .slider { background: var(--accent-pink); }
+  .switch input:checked + .slider::before { transform: translateX(20px); background: var(--text-dark); }
+
+  .metro-shortcuts {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.82rem;
+    color: var(--text-muted-light);
+  }
+</style>

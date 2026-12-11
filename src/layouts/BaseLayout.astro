@@ -78,6 +78,12 @@ const {
               <a href={`${prefix}/ueber-mich/projekte/`}>{t('nav.projects')}</a>
             </div>
           </div>
+          <div class="nav-dropdown">
+            <a href={`${prefix}/tools/metronom/`} class="nav-dropdown__trigger">{t('nav.tools')} ▾</a>
+            <div class="nav-dropdown__menu">
+              <a href={`${prefix}/tools/metronom/`}>{t('nav.metronome')}</a>
+            </div>
+          </div>
           <a href={`${prefix}/kontakt/`}>{t('nav.contact')}</a>
           <div class="nav-socials" aria-label="Social Media">
             <a href="https://www.instagram.com/hitzen.audio/" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
@@ -145,6 +151,7 @@ const {
           <ul>
             <li><a href={`${prefix}/ueber-mich/`}>{t('nav.bio')}</a></li>
             <li><a href={`${prefix}/releases/`}>{t('nav.releases')}</a></li>
+            <li><a href={`${prefix}/tools/metronom/`}>{t('nav.metronome')}</a></li>
             <li><a href={`${prefix}/kontakt/`}>{t('nav.contact')}</a></li>
             <li><a href="https://www.hitzen-audio.de/shop/" target="_blank" rel="noopener">{t('nav.shop')}</a></li>
           </ul>
