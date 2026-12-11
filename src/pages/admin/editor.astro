@@ -24,7 +24,13 @@
   </style>
 </head>
 <body>
-  <h1 style="max-width:1100px;margin:0 auto 1.5rem;font-size:1.5rem;">HITZEN audio – Blog WYSIWYG → Markdown</h1>
+  <div style="max-width:1100px;margin:0 auto 1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+    <h1 style="margin:0;font-size:1.5rem;">HITZEN audio – Blog WYSIWYG → Markdown</h1>
+    <div style="display:flex;align-items:center;gap:0.75rem;">
+      <span id="save-status" style="font-size:0.82rem;color:#a3a7b3;"></span>
+      <button type="button" id="btn-clear">Neuer Entwurf</button>
+    </div>
+  </div>
   <div class="wrap">
     <div class="panel">
       <input id="post-title" type="text" placeholder="Titel des Beitrags (z. B. Fender Strat Setup)" />
@@ -41,17 +47,43 @@
       <div id="editor" contenteditable="true"><p>Schreibe hier deinen Werkstatt- oder Studio-Bericht...</p></div>
     </div>
     <div class="panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
         <strong>Markdown-Output</strong>
-        <button type="button" class="btn-primary" id="btn-copy">Markdown kopieren</button>
+        <div style="display:flex;gap:0.5rem;">
+          <button type="button" id="btn-copy">Kopieren</button>
+          <button type="button" class="btn-primary" id="btn-download">.md Datei erzeugen</button>
+        </div>
       </div>
       <textarea id="md-output" readonly></textarea>
     </div>
   </div>
   <script>
+    const DRAFT_KEY = 'hitzen_blog_draft_v1';
     const editor = document.getElementById('editor');
     const titleInput = document.getElementById('post-title') as HTMLInputElement | null;
     const output = document.getElementById('md-output') as HTMLTextAreaElement | null;
+    const saveStatus = document.getElementById('save-status');
+
+    function saveDraft() {
+      if (!editor || !titleInput) return;
+      const payload = { title: titleInput.value, html: editor.innerHTML, savedAt: new Date().toLocaleTimeString('de-DE') };
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
+        if (saveStatus) saveStatus.textContent = `Entwurf gespeichert (${payload.savedAt})`;
+      } catch {}
+    }
+
+    function loadDraft() {
+      if (!editor || !titleInput) return;
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (typeof data.title === 'string') titleInput.value = data.title;
+        if (typeof data.html === 'string' && data.html.trim()) editor.innerHTML = data.html;
+        if (saveStatus && data.savedAt) saveStatus.textContent = `Entwurf wiederhergestellt (${data.savedAt})`;
+      } catch {}
+    }
 
     function htmlToMd(node: Node): string {
       let md = '';
@@ -84,6 +116,7 @@
       const date = new Date().toISOString().slice(0, 10);
       const frontmatter = `---\ntitle: "${title}"\ndate: "${date}"\n---\n\n`;
       output.value = frontmatter + htmlToMd(editor).trim();
+      saveDraft();
     }
 
     document.querySelectorAll('[data-cmd]').forEach((btn) => {
@@ -131,8 +164,36 @@
       alert('Markdown in die Zwischenablage kopiert!');
     });
 
+    document.getElementById('btn-download')?.addEventListener('click', () => {
+      if (!output || !titleInput) return;
+      const slug = (titleInput.value.trim() || 'neuer-beitrag')
+        .toLowerCase()
+        .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+      const date = new Date().toISOString().slice(0, 10);
+      const filename = `${date}-${slug}.md`;
+      const blob = new Blob([output.value], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('btn-clear')?.addEventListener('click', () => {
+      if (!confirm('Aktuellen Entwurf wirklich löschen?')) return;
+      localStorage.removeItem(DRAFT_KEY);
+      if (titleInput) titleInput.value = '';
+      if (editor) editor.innerHTML = '<p>Schreibe hier deinen Werkstatt- oder Studio-Bericht...</p>';
+      if (saveStatus) saveStatus.textContent = '';
+      convert();
+    });
+
     editor?.addEventListener('input', convert);
     titleInput?.addEventListener('input', convert);
+    loadDraft();
     convert();
   </script>
 </body>
