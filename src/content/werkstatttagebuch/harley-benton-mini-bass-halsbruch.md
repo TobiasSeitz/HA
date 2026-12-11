@@ -1,7 +1,7 @@
 ---
 title: "Halsbruchreparatur bei einem Harley Benton Mini Bass (Akustik)"
 date: "2026-12-11"
-cover: "/images/blog/bass-halsreparatur-7-tobi-happy.jpg"
+cover: "/images/blog/bass-halsreparatur-3.jpg"
 excerpt: "Ein fast neuer Harley Benton Mini Bass mit gebrochenem Hals – eigentlich ein wirtschaftlicher Totalschaden. Wie ich ihn mit Titebond, Mahagoni-Beize und Carnauba-Wachs gerettet habe."
 ---
 
