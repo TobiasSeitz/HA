@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import YouTubeEmbed from '../components/YouTubeEmbed.astro';
+import { Image } from 'astro:assets';
+import samyImg from '../../image-library/projects/samy-braysel-fotgraf-christoph-leeb-edited.webp';
+
+interface Props { lang?: 'de' | 'en'; }
+const { lang = 'de' } = Astro.props;
+const prefix = lang === 'en' ? '/en' : '';
+const isEn = lang === 'en';
+---
+
+<BaseLayout title="Samy Braysel | Projects | HITZEN audio">
+  <section class="section section--dark">
+    <div class="container">
+      <a href={`${prefix}/ueber-mich/projekte/`} style="color:var(--accent-pink);font-size:0.9rem;font-weight:600;">
+        {isEn ? '← Back to Bands & Projects' : '← Zurück zu Aktuelle Bands & Projekte'}
+      </a>
+      <div style="margin-top:1.25rem;">
+        <span class="badge badge--pink">{isEn ? 'Solo Artist & Producer Persona' : 'Solo-Künstler & Producer-Persona'}</span>
+      </div>
+      <h1 style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.75rem;">Samy Braysel</h1>
+      <p style="color:var(--text-muted-light);max-width:65ch;margin-top:1rem;">
+        {isEn
+          ? 'Samy Braysel is my independent DIY punk-rock artist and producer persona – separate from my commercial workshop HITZEN audio. Raw, hook-loaded power-pop punk infused with 90s alt-rock and 2000s skate-punk nostalgia, tracked solo in Lower Bavaria.'
+          : 'Samy Braysel ist meine eigenständige DIY-Punk-Rock-Artist- und Producer-Persona – getrennt vom Werkstatt-Gewerbe HITZEN audio. Roher Power-Pop-Punk mit 90er-Alt-Rock- und 2000er-Skate-Punk-Vibes, komplett im Alleingang in Niederbayern eingespielt.'}
+      </p>
+      <div style="margin-top:1.75rem;display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="https://samybraysel.com/" target="_blank" rel="noopener noreferrer" class="btn btn--pink">
+          {isEn ? 'Visit samybraysel.com ↗' : 'Zu samybraysel.com ↗'}
+        </a>
+        <a href="https://samybraysel.com/epk.html" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light">
+          {isEn ? 'Press Kit (EPK) ↗' : 'Pressekit (EPK) ↗'}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container grid grid--2">
+      <div class="card">
+        <figure style="margin:0;width:100%;">
+          <Image src={samyImg} alt="Samy Braysel" width={540} height={540} style="width:100%;height:340px;object-fit:cover;object-position:top center;border-radius:10px;" />
+          <figcaption style="font-size:0.78rem;color:var(--text-muted);margin-top:0.4rem;">{isEn ? 'Photo:' : 'Foto:'} Christoph Leeb</figcaption>
+        </figure>
+        <div class="grid grid--3" style="width:100%;gap:0.75rem;">
+          <div style="background:var(--bg-light);padding:0.85rem;border-radius:10px;">
+            <strong style="font-size:1.25rem;color:var(--accent-blue);display:block;">3.147</strong>
+            <span style="font-size:0.76rem;color:var(--text-muted);">Spotify Streams</span>
+          </div>
+          <div style="background:var(--bg-light);padding:0.85rem;border-radius:10px;">
+            <strong style="font-size:1.25rem;color:var(--accent-blue);display:block;">180 BPM</strong>
+            <span style="font-size:0.76rem;color:var(--text-muted);">DIY Punk Rock</span>
+          </div>
+          <div style="background:var(--bg-light);padding:0.85rem;border-radius:10px;">
+            <strong style="font-size:1.25rem;color:var(--accent-blue);display:block;">23.10.26</strong>
+            <span style="font-size:0.76rem;color:var(--text-muted);">Release</span>
+          </div>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.9rem;">
+          {isEn
+            ? 'With 3,147+ streams on Spotify, “Always Smiling” is my most successful song to date.'
+            : 'Mit 3.147 Streams auf Spotify ist „Always Smiling“ mein bisher erfolgreichster Song.'}
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="badge badge--blue">{isEn ? 'The Story Behind' : 'Die Story hinter'} „Always Smiling“</span>
+        <h3>{isEn ? 'Bittersweet Grin & Liberation' : 'Bittersüßes Grinsen & Befreiungsschlag'}</h3>
+        <p style="color:var(--text-muted);">
+          {isEn
+            ? 'Imagine losing a job you hated anyway because AI is replacing you – and suddenly all that wasted time is yours again for art. Written in under 5 minutes, tracked solo (drums, bass, guitars, vocals) at 180 BPM, and mixed/mastered with Benedikt Hain (Outback Recordings).'
+            : 'Stell dir vor, du verlierst einen Job, den du ohnehin hasst, weil dich KI ersetzt – und plötzlich gehört all die Zeit wieder dir und der Kunst. In unter 5 Minuten geschrieben, bei 180 BPM komplett selbst eingespielt und mit Benedikt Hain (Outback Recordings) veredelt.'}
+        </p>
+        <ul style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.6rem;color:var(--text-muted);font-size:0.92rem;">
+          <li><strong>{isEn ? '40s Boiler-Room Intro:' : '40-Sekunden-Heizungskeller-Intro:'}</strong> {isEn ? 'Intentionally raw guitar & vocals before the guitar wall hits.' : 'Bewusst roh im Heizungskeller aufgenommen, bevor die Gitarrenwand losbricht.'}</li>
+          <li><strong>{isEn ? 'Misfits Nod:' : 'Misfits-Hommage:'}</strong> {isEn ? 'A brief half-second chord nod to “Hybrid Moments” at the very end.' : 'Am Schluss greife ich für eine halbe Sekunde die Akkordfolge von „Hybrid Moments“ auf.'}</li>
+          <li><strong>{isEn ? 'Real Knee MRI:' : 'Echtes Knie-MRT:'}</strong> {isEn ? 'Cover by Fiona Geisler – shot after tearing my ACL & meniscus on stage, still smiling.' : 'Cover-Foto von Fiona Geisler – aufgenommen mit gerissenem Kreuzband & Meniskus, trotzdem lächelnd über die Bühne gebracht.'}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container" style="max-width:860px;">
+      <span class="badge badge--pink">{isEn ? 'Music Video' : 'Musikvideo'}</span>
+      <h2 style="font-size:clamp(1.8rem,3vw,2.4rem);margin-top:0.6rem;margin-bottom:1.75rem;">
+        Samy Braysel – Always Smiling
+      </h2>
+      <YouTubeEmbed videoId="DlGeRgmpwcY" title="Samy Braysel – Always Smiling" />
+    </div>
+  </section>
+</BaseLayout>

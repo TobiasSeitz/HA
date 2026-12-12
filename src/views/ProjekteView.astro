@@ -9,6 +9,7 @@ import maneImg from '../../image-library/tobi/Tobi with on guitars PitPit Custom
 
 interface Props { lang?: 'de' | 'en'; }
 const { lang = 'de' } = Astro.props;
+const prefix = lang === 'en' ? '/en' : '';
 const isEn = lang === 'en';
 
 const projects = [
@@ -17,42 +18,50 @@ const projects = [
     badgeClass: 'badge--pink',
     title: 'Samy Braysel',
     desc: isEn
-      ? 'My independent artist and producer persona (including single “Always Smiling”). Placeholder for full bio, links & audio samples.'
-      : 'Meine eigenständige Artist- und Producer-Persona (u. a. Single „Always Smiling“). Platzhalter für ausführliche Bio, Links & Hörproben.',
+      ? 'My independent artist and producer persona (including the punk-rock debut single “Always Smiling”).'
+      : 'Meine eigenständige Artist- und Producer-Persona (u. a. Punk-Rock-Debüt-Single „Always Smiling“).',
     img: samyImg,
     fit: 'cover',
     credit: 'Christoph Leeb',
+    href: `${prefix}/ueber-mich/projekte/samy-braysel/`,
+    btn: isEn ? 'About Samy Braysel →' : 'Mehr zu Samy Braysel →',
   },
   {
     badge: isEn ? 'YouTube Mega-Project' : 'YouTube-Mammutprojekt',
     badgeClass: 'badge--blue',
     title: 'Die Erbse',
     desc: isEn
-      ? 'The ambitious YouTube project: covering and analyzing all 400 songs by Die Ärzte. Placeholder for video highlights & channel link.'
-      : 'Das Mammut-Vorhaben auf YouTube: Alle 400 Ärzte-Songs covern und analysieren. Platzhalter für Video-Highlights & Kanal-Link.',
+      ? 'Covering every single song by “Die Ärzte” in my own style – paired with the video podcast “Schrei Nach Analyse” (79k+ views).'
+      : 'Jeden einzelnen Song von „Die Ärzte“ neu interpretieren – begleitet vom Video-Podcast „Schrei Nach Analyse“ (über 79.000 Aufrufe).',
     img: erbseImg,
     fit: 'contain',
+    href: `${prefix}/ueber-mich/projekte/die-erbse/`,
+    btn: isEn ? 'About Die Erbse →' : 'Mehr zu Die Erbse →',
   },
   {
     badge: isEn ? 'Guitarist' : 'Gitarrist',
     badgeClass: 'badge--pink',
     title: 'Leon Asen Band',
     desc: isEn
-      ? 'Live and studio guitarist in the Leon Asen Band. Placeholder for tour dates & releases.'
-      : 'Live- und Studio-Gitarrist in der Leon Asen Band. Platzhalter für aktuelle Termine & Releases.',
+      ? 'Live and studio guitarist in the Leon Asen Band.'
+      : 'Live- und Studio-Gitarrist in der Leon Asen Band.',
     img: leonImg,
     fit: 'cover',
     credit: 'Christoph Leeb',
+    href: null,
+    btn: null,
   },
   {
     badge: isEn ? 'Bassist' : 'Bassist',
     badgeClass: 'badge--blue',
     title: 'Måne und andere Himmelskörper',
     desc: isEn
-      ? 'On bass with Måne und andere Himmelskörper. Placeholder for band info & music.'
-      : 'Am Bass bei Måne und andere Himmelskörper. Platzhalter für Band-Info & Musik.',
+      ? 'On bass with Måne und andere Himmelskörper.'
+      : 'Am Bass bei Måne und andere Himmelskörper.',
     img: maneImg,
     fit: 'cover',
+    href: null,
+    btn: null,
   },
 ];
 ---
@@ -93,6 +102,9 @@ const projects = [
             <span class={`badge ${p.badgeClass}`}>{p.badge}</span>
             <h3>{p.title}</h3>
             <p style="color:var(--text-muted);">{p.desc}</p>
+            {p.href && p.btn && (
+              <a href={p.href} class="btn btn--primary" style="margin-top:0.25rem;">{p.btn}</a>
+            )}
           </div>
         </article>
       ))}

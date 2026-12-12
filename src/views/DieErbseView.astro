@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import YouTubeEmbed from '../components/YouTubeEmbed.astro';
+import { Image } from 'astro:assets';
+import erbseImg from '../../image-library/projects/die-erbse-logo-bw-vector-lockup-black.png';
+
+const favoriteCovers = [
+  { id: 'cZqNQUEBT8A', title: 'Bitte Bitte' },
+  { id: 'KVwTrENS9gY', title: "Buddy Holly's Brille" },
+  { id: 'dcUh1pcMLv0', title: 'Baby (feat. Marius / neinmarius)' },
+  { id: 'C43eKSEaKEM', title: 'Anti' },
+  { id: 'dw2H_--3oHU', title: 'Anneliese Schmidt' },
+  { id: 'zhJJGoqoNdY', title: 'Angeber' },
+  { id: '32vUYGAfcCg', title: 'Als ich den Punk erfand' },
+  { id: 'M5Xsvbp66fQ', title: 'Abschied' },
+  { id: 'eZdCSKXuCp4', title: 'Alles so einfach' },
+];
+
+interface Props { lang?: 'de' | 'en'; }
+const { lang = 'de' } = Astro.props;
+const prefix = lang === 'en' ? '/en' : '';
+const isEn = lang === 'en';
+---
+
+<BaseLayout title={isEn ? 'Die Erbse | Projects | HITZEN audio' : 'Die Erbse | Projekte | HITZEN audio'}>
+  <section class="section section--dark">
+    <div class="container">
+      <a href={`${prefix}/ueber-mich/projekte/`} style="color:var(--accent-pink);font-size:0.9rem;font-weight:600;">
+        {isEn ? '← Back to Bands & Projects' : '← Zurück zu Aktuelle Bands & Projekte'}
+      </a>
+      <div style="margin-top:1.25rem;">
+        <span class="badge badge--blue">{isEn ? 'YouTube Mega-Project & Podcast' : 'YouTube-Mammutprojekt & Podcast'}</span>
+      </div>
+      <h1 style="font-size:clamp(2.2rem,4vw,3.2rem);margin-top:0.75rem;">Die Erbse</h1>
+      <p style="color:var(--text-muted-light);max-width:65ch;margin-top:1rem;">
+        {isEn
+          ? 'An independent YouTube music and podcast project with one ambitious mission: reinterpreting every single song by German punk-rock legends “Die Ärzte” – handmade, self-produced, and accompanied by the video podcast “Schrei Nach Analyse”.'
+          : 'Ein unabhängiges Musik- und Podcast-Projekt auf YouTube mit einer klaren Mission: Jeden einzelnen Song der Band „Die Ärzte“ neu zu interpretieren – handgemacht, im Alleingang produziert und begleitet vom Video-Podcast „Schrei Nach Analyse“.'}
+      </p>
+      <div style="margin-top:1.75rem;display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="https://www.youtube.com/@Die_Erbse" target="_blank" rel="noopener noreferrer" class="btn btn--pink">
+          {isEn ? 'Visit YouTube Channel ↗' : 'Zum YouTube-Kanal ↗'}
+        </a>
+        <a href="https://open.spotify.com/show/3P04eZVMrdBo1XMApXZ40T?si=10ab703cce0749bb" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light">
+          {isEn ? 'Podcast on Spotify ↗' : 'Podcast bei Spotify ↗'}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container grid grid--2">
+      <div class="card">
+        <Image src={erbseImg} alt="Die Erbse Logo" width={400} height={260} style="width:100%;height:200px;object-fit:contain;background:#f5f4f0;border-radius:10px;" />
+        <h3>{isEn ? 'What makes it special' : 'Alleinstellungsmerkmale'}</h3>
+        <ul style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.65rem;color:var(--text-muted);">
+          <li><strong>{isEn ? 'The Complete Catalog:' : 'Das „Alles von Die Ärzte“-Projekt:'}</strong> {isEn ? 'Working systematically and alphabetically through every song.' : 'Systematisch und alphabetisch durch den gesamten Katalog.'}</li>
+          <li><strong>{isEn ? 'Surprising Genre Shifts:' : 'Überraschende Genre-Brüche:'}</strong> {isEn ? 'From Jazz and Ska to New Wave, Acoustic, or Bavarian versions.' : 'Vom Jazz-Arrangement über Ska und New Wave bis zur Akustik- oder Bairisch-Version.'}</li>
+          <li><strong>{isEn ? 'Music Theory Meets Entertainment:' : 'Musiktheorie trifft Unterhaltung:'}</strong> {isEn ? 'Over 43 episodes of “Schrei Nach Analyse” dissecting songwriting and production.' : 'Über 43 Folgen „Schrei Nach Analyse“ zu Songwriting, Akkordfolgen und Produktion.'}</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>{isEn ? 'Numbers & Growth (as of Dec 2026)' : 'Zahlen & Fakten (Stand: Dez 2026)'}</h3>
+        <div class="grid grid--2" style="width:100%;gap:1rem;">
+          <div style="background:var(--bg-light);padding:1rem;border-radius:10px;">
+            <strong style="font-size:1.4rem;color:var(--accent-blue);display:block;">79.075</strong>
+            <span style="font-size:0.82rem;color:var(--text-muted);">{isEn ? 'Total Views' : 'Aufrufe insgesamt'}</span>
+          </div>
+          <div style="background:var(--bg-light);padding:1rem;border-radius:10px;">
+            <strong style="font-size:1.4rem;color:var(--accent-blue);display:block;">1.187 h</strong>
+            <span style="font-size:0.82rem;color:var(--text-muted);">{isEn ? 'Watch Time' : 'Wiedergabezeit'}</span>
+          </div>
+          <div style="background:var(--bg-light);padding:1rem;border-radius:10px;">
+            <strong style="font-size:1.4rem;color:var(--accent-blue);display:block;">546</strong>
+            <span style="font-size:0.82rem;color:var(--text-muted);">{isEn ? 'Subscribers' : 'Abonnenten'}</span>
+          </div>
+          <div style="background:var(--bg-light);padding:1rem;border-radius:10px;">
+            <strong style="font-size:1.4rem;color:var(--accent-blue);display:block;">116</strong>
+            <span style="font-size:0.82rem;color:var(--text-muted);">{isEn ? 'Published Videos' : 'Veröffentlichte Videos'}</span>
+          </div>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.9rem;">
+          {isEn
+            ? 'Organic growth: 10,614 views (2024) → 27,059 views (2025) → 41,387 views (2026). Plus 62,100 views on TikTok.'
+            : 'Organisches Wachstum: 10.614 Aufrufe (2024) → 27.059 Aufrufe (2025) → 41.387 Aufrufe (2026). Dazu 62.100 Aufrufe auf TikTok.'}
+        </p>
+        <p style="color:var(--text-muted);font-size:0.9rem;">
+          <strong>Podcast „Schrei Nach Analyse“ (Spotify):</strong>{' '}
+          {isEn ? '2,184 plays & downloads · 927 listeners (all-time).' : '2.184 Plays & Downloads · 927 Hörer*innen (All-Time).'}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <span class="badge badge--pink">{isEn ? 'Highlights' : 'Auswahl'}</span>
+      <h2 style="font-size:clamp(1.8rem,3vw,2.4rem);margin-top:0.6rem;margin-bottom:2rem;">
+        {isEn ? 'Favorite Covers' : 'Meine Lieblings-Covers'}
+      </h2>
+      <div class="grid grid--2">
+        {favoriteCovers.map((v) => (
+          <YouTubeEmbed videoId={v.id} title={`Die Erbse – ${v.title}`} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
