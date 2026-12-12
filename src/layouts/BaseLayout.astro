@@ -115,12 +115,7 @@ const {
           <p class="site-footer__tagline">
             {t('footer.tagline')}
           </p>
-          <form
-            class="newsletter-form"
-            action="https://www.hitzen-audio.de/"
-            method="post"
-            target="_blank"
-          >
+          <form class="newsletter-form" id="newsletter-form">
             <label for="newsletter-email" class="newsletter-label">{t('footer.newsletter')}</label>
             <div class="newsletter-row">
               <input
@@ -130,11 +125,9 @@ const {
                 required
                 placeholder="deine@email.de"
               />
-              <input type="hidden" name="action" value="subscribe" />
-              <input type="hidden" name="source" value="widget" />
-              <input type="hidden" name="sub-type" value="widget" />
               <button type="submit" class="btn btn--pink newsletter-btn">{t('footer.subscribe')}</button>
             </div>
+            <p id="newsletter-status" style="font-size:0.8rem;color:var(--accent-pink);margin-top:0.45rem;"></p>
           </form>
         </div>
         <div>
@@ -178,6 +171,35 @@ const {
       toggle?.addEventListener('click', () => {
         const isOpen = nav?.classList.toggle('is-open');
         toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      const nlForm = document.getElementById('newsletter-form') as HTMLFormElement | null;
+      const nlStatus = document.getElementById('newsletter-status');
+      nlForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!nlStatus) return;
+        const emailInput = nlForm.querySelector('input[name="email"]') as HTMLInputElement | null;
+        const email = emailInput?.value.trim() || '';
+        if (!email) return;
+        nlStatus.textContent = '...';
+        const fd = new FormData();
+        fd.append('topic', 'Newsletter-Anmeldung');
+        fd.append('name', 'Newsletter-Abonnent');
+        fd.append('email', email);
+        fd.append('message', `Bitte folgende E-Mail-Adresse in den HITZEN audio Newsletter aufnehmen:\n${email}`);
+        try {
+          const res = await fetch('/send.php', { method: 'POST', body: fd });
+          if (res.ok) {
+            nlStatus.textContent = document.documentElement.lang === 'en'
+              ? 'Thanks! You are subscribed.'
+              : 'Vielen Dank! Deine Anmeldung ist eingegangen.';
+            nlForm.reset();
+          } else {
+            nlStatus.textContent = 'Fehler – bitte an hallo@hitzen-audio.de schreiben.';
+          }
+        } catch {
+          nlStatus.textContent = 'Verbindungsfehler – bitte an hallo@hitzen-audio.de schreiben.';
+        }
       });
     </script>
   </body>

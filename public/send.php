@@ -19,11 +19,26 @@ if (!$name || !$email || !$message) {
 }
 
 $to      = 'hallo@hitzen-audio.de';
+$from    = 'hallo@hitzen-audio.de';
 $subject = "[HITZEN audio] $topic von $name";
 $body    = "Thema: $topic\nName: $name\nE-Mail: $email\n\nNachricht:\n$message\n";
-$headers = "From: noreply@hitzen-audio.de\r\nReply-To: $email\r\nContent-Type: text/plain; charset=UTF-8\r\n";
+$headers = "From: HITZEN audio <$from>\r\nReply-To: $email\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n";
 
-if (mail($to, $subject, $body, $headers)) {
+// Bei Newsletter-Anmeldung zusätzlich lokal in geschützter CSV speichern
+if ($topic === 'Newsletter-Anmeldung') {
+    $dataDir = __DIR__ . '/admin/data';
+    if (!is_dir($dataDir)) {
+        @mkdir($dataDir, 0750, true);
+    }
+    $csvFile = $dataDir . '/subscribers.csv';
+    $existing = file_exists($csvFile) ? file_get_contents($csvFile) : '';
+    if (stripos($existing, $email) === false) {
+        $line = date('Y-m-d H:i:s') . ',' . str_replace(["\r", "\n", ","], '', $email) . "\n";
+        @file_put_contents($csvFile, $line, FILE_APPEND | LOCK_EX);
+    }
+}
+
+if (mail($to, $subject, $body, $headers, "-f$from")) {
     echo json_encode(['ok' => true]);
 } else {
     http_response_code(500);
