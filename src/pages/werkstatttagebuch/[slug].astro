@@ -67,4 +67,17 @@ const { Content } = await render(post);
     padding-left: 1.4rem;
     margin-bottom: 1.35rem;
   }
+  .blog-prose :global(a:not(.btn)) {
+    color: var(--accent-blue);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-pink);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+  }
+  .blog-prose :global(a:not(.btn):hover) {
+    color: #293ea8;
+    text-decoration-color: var(--accent-blue);
+  }
 </style>
