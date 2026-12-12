@@ -87,8 +87,8 @@ const c = copy[lang] ?? copy.de;
               <option value="stick">Stick / Rim</option>
             </select>
           </div>
-          <span class="metro-brand">METRONOME</span>
-          <div class="metro-topbar__right">
+          <span class="metro-brand">TOBI'S METRONOME</span>
+          <div class="metro-topbar__right" style="display:flex;gap:0.4rem;">
             <button
               type="button"
               id="tuner-toggle"
@@ -102,6 +102,18 @@ const c = copy[lang] ?? copy.de;
                 <path d="M9 3v7a3 3 0 0 0 6 0V3" />
                 <path d="M12 13v8" />
                 <path d="M9 21h6" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="fullscreen-toggle"
+              class="icon-btn"
+              title={isEn ? 'Fullscreen' : 'Vollbild'}
+              aria-label={isEn ? 'Fullscreen' : 'Vollbild'}
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
               </svg>
             </button>
           </div>
@@ -799,6 +811,33 @@ const c = copy[lang] ?? copy.de;
     if (e.key === 'Escape' && resultsEl) resultsEl.hidden = true;
   });
 
+  // --- Fullscreen Toggle (Native API + CSS Fallback für iOS) ---
+  const fsBtn = document.getElementById('fullscreen-toggle');
+  fsBtn?.addEventListener('click', async () => {
+    if (!app) return;
+    const isCssFs = app.classList.contains('is-fullscreen');
+    if (document.fullscreenElement) {
+      await document.exitFullscreen().catch(() => {});
+      app.classList.remove('is-fullscreen');
+      fsBtn.setAttribute('aria-pressed', 'false');
+    } else if (isCssFs) {
+      app.classList.remove('is-fullscreen');
+      fsBtn.setAttribute('aria-pressed', 'false');
+    } else {
+      app.classList.add('is-fullscreen');
+      fsBtn.setAttribute('aria-pressed', 'true');
+      if (app.requestFullscreen) {
+        app.requestFullscreen().catch(() => {});
+      }
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && app) {
+      app.classList.remove('is-fullscreen');
+      fsBtn?.setAttribute('aria-pressed', 'false');
+    }
+  });
+
   // Init
   renderBeatBars();
   updateDialVisual();
@@ -806,34 +845,59 @@ const c = copy[lang] ?? copy.de;
 
 <style>
   .metro-page {
-    min-height: calc(100vh - 140px);
-    padding: 3.5rem 0 5rem;
+    min-height: calc(100vh - 70px);
+    padding: 1.5rem 0 2.5rem;
+    display: flex;
+    align-items: center;
   }
   .metro-header {
     text-align: center;
     max-width: 640px;
-    margin: 0 auto 2.5rem;
+    margin: 0 auto 1.25rem;
   }
   .metro-header h1 {
-    font-size: clamp(2rem, 4vw, 3rem);
-    margin-top: 0.75rem;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    margin-top: 0.4rem;
   }
   .metro-header p {
     color: var(--text-muted-light);
-    margin-top: 0.75rem;
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
   }
   .metro-device {
-    max-width: 470px;
+    max-width: 460px;
     margin: 0 auto;
     background: rgba(20, 21, 26, 0.92);
     backdrop-filter: blur(14px);
     border: 1px solid rgba(255, 195, 207, 0.22);
-    border-radius: 26px;
-    padding: 1.5rem;
+    border-radius: 24px;
+    padding: clamp(0.9rem, 2vh, 1.35rem) 1.25rem;
     box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(53, 77, 201, 0.18);
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: clamp(0.55rem, 1.3vh, 1rem);
+  }
+  .metro-device.is-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    max-width: 100%;
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 1rem 1.25rem;
+  }
+  .metro-device.is-fullscreen > * {
+    max-width: 440px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  @media (max-height: 820px), (max-width: 600px) {
+    .metro-header p { display: none; }
+    .metro-header { margin-bottom: 0.75rem; }
   }
   .metro-topbar {
     display: flex;
@@ -1147,12 +1211,12 @@ const c = copy[lang] ?? copy.de;
     align-items: center;
   }
   .bpm-input {
-    width: 115px;
+    width: 110px;
     background: transparent;
     border: none;
     color: var(--text-light);
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 3.1rem;
+    font-size: clamp(2.1rem, 4.5vh, 3rem);
     font-weight: 700;
     text-align: center;
     line-height: 1;
@@ -1172,8 +1236,8 @@ const c = copy[lang] ?? copy.de;
   /* Circular Dial */
   .dial-wrap {
     position: relative;
-    width: 240px;
-    height: 240px;
+    width: clamp(168px, 24vh, 225px);
+    height: clamp(168px, 24vh, 225px);
     margin: 0 auto;
     touch-action: none;
     user-select: none;
@@ -1194,8 +1258,8 @@ const c = copy[lang] ?? copy.de;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 92px;
-    height: 92px;
+    width: clamp(68px, 10vh, 88px);
+    height: clamp(68px, 10vh, 88px);
     border-radius: 50%;
     border: none;
     background: var(--accent-pink);
