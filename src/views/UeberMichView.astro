@@ -3,6 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import tobiCrimson from '../../image-library/tobi/Tobi at Crimson Guitars Guitar Museum.jpg';
 import tobiLive from '../../image-library/live/Samy Braysel-Foto by Fiona Geisler-FFB.jpg';
+import reiseImg from '../../image-library/tobi/tobi-kinderfoto-plastikgitarre.jpg';
+import gigsImg from '../../image-library/live/zierkuerbis-pfingst-openair-2010.JPG';
+import momenteImg from '../../image-library/live/ronjambo-lautstark-openair-marienplatz.jpg';
+import teacherImg from '../../image-library/tobi/tobi-pitpit-red.jpg';
 
 interface Props { lang?: 'de' | 'en'; }
 const { lang = 'de' } = Astro.props;
@@ -42,8 +46,9 @@ const isEn = lang === 'en';
   </section>
 
   <section class="section section--light">
-    <div class="container grid grid--2">
+    <div class="container bio-grid">
       <div class="card">
+        <Image src={reiseImg} alt="Tobi als Kind mit Plastikgitarre" width={540} height={675} class="bio-card-img" />
         <span class="badge badge--blue">{isEn ? 'Background' : 'Werdegang'}</span>
         <h3>{isEn ? 'My Journey' : 'Meine Reise'}</h3>
         <p style="color:var(--text-muted);">
@@ -59,6 +64,7 @@ const isEn = lang === 'en';
       </div>
 
       <div class="card">
+        <Image src={gigsImg} alt="Zierkuerbis Pfingst Open Air 2010" width={540} height={675} class="bio-card-img" />
         <span class="badge badge--pink">{isEn ? 'Live Experience' : 'Live-Erfahrung'}</span>
         <h3>{isEn ? 'Hundreds of Gigs, Zero Excuses' : 'Hunderte Gigs, Null Ausreden'}</h3>
         <p style="color:var(--text-muted);">
@@ -74,6 +80,7 @@ const isEn = lang === 'en';
       </div>
 
       <div class="card">
+        <Image src={momenteImg} alt="Ron Jambo Laut.Stark Open Air Marienplatz München" width={540} height={675} class="bio-card-img" />
         <span class="badge badge--blue">{isEn ? 'Highlights' : 'Highlights'}</span>
         <h3>{isEn ? 'Proud Moments' : 'Stolze Momente'}</h3>
         <ul style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.65rem;color:var(--text-muted);">
@@ -85,6 +92,10 @@ const isEn = lang === 'en';
       </div>
 
       <div class="card">
+        <figure style="margin:0;width:100%;">
+          <Image src={teacherImg} alt="Tobi mit PitPit Bass" width={540} height={675} class="bio-card-img" />
+          <figcaption style="font-size:0.78rem;color:var(--text-muted);margin-top:0.35rem;">{isEn ? 'Photo:' : 'Foto:'} Christoph Noe</figcaption>
+        </figure>
         <span class="badge badge--pink">{isEn ? 'Teaching & Craft' : 'Unterricht & Handwerk'}</span>
         <h3>Lifelong Learner &amp; Teacher</h3>
         <p style="color:var(--text-muted);">
@@ -101,3 +112,23 @@ const isEn = lang === 'en';
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .bio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+  .bio-card-img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 12px;
+  }
+  @media (max-width: 768px) {
+    .bio-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

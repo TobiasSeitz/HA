@@ -52,10 +52,10 @@ const releases = [
   </section>
 
   <section class="section section--light">
-    <div class="container grid grid--2">
+    <div class="container grid grid--3">
       {releases.map((r) => (
         <article class="card">
-          <Image src={r.cover} alt={r.title} width={480} height={480} style="width:100%;height:220px;object-fit:cover;border-radius:10px;" />
+          <Image src={r.cover} alt={r.title} width={480} height={480} style="width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;border-radius:10px;" />
           <span class="badge badge--blue">{r.role}</span>
           <h3>{r.title}</h3>
           <p style="font-size:0.85rem;color:var(--text-muted);">{isEn ? 'Release:' : 'VÖ:'} {r.date}</p>
