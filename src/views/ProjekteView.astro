@@ -21,6 +21,7 @@ const projects = [
       : 'Meine eigenständige Artist- und Producer-Persona (u. a. Single „Always Smiling“). Platzhalter für ausführliche Bio, Links & Hörproben.',
     img: samyImg,
     fit: 'cover',
+    credit: 'Christoph Leeb',
   },
   {
     badge: isEn ? 'YouTube Mega-Project' : 'YouTube-Mammutprojekt',
@@ -41,6 +42,7 @@ const projects = [
       : 'Live- und Studio-Gitarrist in der Leon Asen Band. Platzhalter für aktuelle Termine & Releases.',
     img: leonImg,
     fit: 'cover',
+    credit: 'Christoph Leeb',
   },
   {
     badge: isEn ? 'Bassist' : 'Bassist',
@@ -83,6 +85,9 @@ const projects = [
               height={560}
               style={`width:100%;height:100%;object-fit:${p.fit};object-position:top center;border-radius:10px;background:#f5f4f0;`}
             />
+            {p.credit && (
+              <span class="project-card__credit">{isEn ? 'Photo:' : 'Foto:'} {p.credit}</span>
+            )}
           </div>
           <div class="project-card__body">
             <span class={`badge ${p.badgeClass}`}>{p.badge}</span>
@@ -98,7 +103,17 @@ const projects = [
 <style>
   .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 1.75rem; }
   .project-card { display: grid; grid-template-columns: 190px 1fr; gap: 1.5rem; align-items: center; }
-  .project-card__media { width: 190px; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 10px; }
+  .project-card__media { width: 190px; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 10px; position: relative; }
+  .project-card__credit {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    background: rgba(15, 16, 18, 0.78);
+    color: #f5f4f0;
+    font-size: 0.7rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 6px;
+  }
   .project-card__body { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
   @media (max-width: 600px) {
     .projects-grid { grid-template-columns: 1fr; }

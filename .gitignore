@@ -158,3 +158,7 @@ vite.config.ts.timestamp-*
 
 
 wordpress-installation-*
+
+# macOS
+.DS_Store
+**/.DS_Store
