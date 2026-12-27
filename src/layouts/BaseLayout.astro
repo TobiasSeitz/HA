@@ -10,6 +10,7 @@ import { getLangFromUrl, useTranslations } from '../i18n/ui';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const prefix = lang === 'en' ? '/en' : '';
+const guitarBuilderHref = import.meta.env.DEV ? 'http://localhost:5173/' : '/tools/guitarbuilder/';
 const switchHref = lang === 'en'
   ? (Astro.url.pathname.replace(/^\/en/, '') || '/')
   : `/en${Astro.url.pathname}`;
@@ -82,6 +83,7 @@ const {
             <a href={`${prefix}/tools/metronom/`} class="nav-dropdown__trigger">{t('nav.tools')} ▾</a>
             <div class="nav-dropdown__menu">
               <a href={`${prefix}/tools/metronom/`}>{t('nav.metronome')}</a>
+              <a href={guitarBuilderHref}>{t('nav.guitarbuilder')}</a>
             </div>
           </div>
           <a href={`${prefix}/kontakt/`}>{t('nav.contact')}</a>
@@ -145,6 +147,7 @@ const {
             <li><a href={`${prefix}/ueber-mich/`}>{t('nav.bio')}</a></li>
             <li><a href={`${prefix}/releases/`}>{t('nav.releases')}</a></li>
             <li><a href={`${prefix}/tools/metronom/`}>{t('nav.metronome')}</a></li>
+            <li><a href={guitarBuilderHref}>{t('nav.guitarbuilder')}</a></li>
             <li><a href={`${prefix}/kontakt/`}>{t('nav.contact')}</a></li>
             <li><a href="https://www.hitzen-audio.de/shop/" target="_blank" rel="noopener">{t('nav.shop')}</a></li>
           </ul>
